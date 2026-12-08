@@ -450,12 +450,16 @@ class MoreProductsAndRepairsSeeder extends Seeder
         }
 
         // 4. More Customers
+        $seedCountry = \App\Support\CountryProfile::seedCode();
+        $brandDomain = \App\Support\CountryProfile::brandDomain();
+        $currencySymbol = \App\Support\CountryProfile::currencySymbol($seedCountry);
+
         $customersData = [
-            ['name' => 'Amit Verma', 'phone' => '9820033445', 'email' => 'amit.verma@gmail.com', 'city' => 'Mumbai', 'type' => 'retail'],
-            ['name' => 'Neha Kulkarni', 'phone' => '9820044556', 'email' => 'neha.kulkarni@yahoo.com', 'city' => 'Mumbai', 'type' => 'retail'],
-            ['name' => 'Pooja Mehta', 'phone' => '9820055667', 'email' => 'pooja.mehta@outlook.com', 'city' => 'Mumbai', 'type' => 'retail'],
-            ['name' => 'Rajesh Khanna Electronics', 'phone' => '9820066778', 'email' => 'rk.electronics@gmail.com', 'city' => 'Thane', 'type' => 'wholesale', 'gstin' => '27AAAFR5544K1Z1'],
-            ['name' => 'Deepak Joshi', 'phone' => '9820077889', 'email' => 'deepak.j@hotmail.com', 'city' => 'Navi Mumbai', 'type' => 'retail'],
+            ['name' => \App\Support\CountryProfile::samplePerson(8, $seedCountry), 'phone' => \App\Support\CountryProfile::samplePhone(3, $seedCountry), 'email' => 'cust8@' . $brandDomain, 'loc' => \App\Support\CountryProfile::sampleLocation(0, $seedCountry), 'type' => 'retail'],
+            ['name' => \App\Support\CountryProfile::samplePerson(9, $seedCountry), 'phone' => \App\Support\CountryProfile::samplePhone(4, $seedCountry), 'email' => 'cust9@' . $brandDomain, 'loc' => \App\Support\CountryProfile::sampleLocation(1, $seedCountry), 'type' => 'retail'],
+            ['name' => \App\Support\CountryProfile::samplePerson(10, $seedCountry), 'phone' => \App\Support\CountryProfile::samplePhone(5, $seedCountry), 'email' => 'cust10@' . $brandDomain, 'loc' => \App\Support\CountryProfile::sampleLocation(2, $seedCountry), 'type' => 'retail'],
+            ['name' => \App\Support\CountryProfile::sampleCompany(4, $seedCountry), 'phone' => \App\Support\CountryProfile::samplePhone(6, $seedCountry), 'email' => 'wholesale@' . $brandDomain, 'loc' => \App\Support\CountryProfile::sampleLocation(3, $seedCountry), 'type' => 'wholesale', 'gstin' => \App\Support\CountryProfile::sampleTaxId(3, $seedCountry)],
+            ['name' => \App\Support\CountryProfile::samplePerson(11, $seedCountry), 'phone' => \App\Support\CountryProfile::samplePhone(7, $seedCountry), 'email' => 'cust11@' . $brandDomain, 'loc' => \App\Support\CountryProfile::sampleLocation(4, $seedCountry), 'type' => 'retail'],
         ];
 
         $seededCustomers = [];
@@ -465,9 +469,9 @@ class MoreProductsAndRepairsSeeder extends Seeder
                 [
                     'name' => $c['name'],
                     'email' => $c['email'],
-                    'city' => $c['city'],
-                    'state' => 'Maharashtra',
-                    'state_code' => '27',
+                    'city' => $c['loc']['city'],
+                    'state' => $c['loc']['state'],
+                    'state_code' => $seedCountry === 'IN' ? '27' : $seedCountry,
                     'customer_type' => $c['type'],
                     'gstin' => $c['gstin'] ?? null,
                 ]
@@ -570,7 +574,7 @@ class MoreProductsAndRepairsSeeder extends Seeder
                 'final_cost' => 5500,
                 'adv' => 2000,
                 'status' => 'approved',
-                'notes' => 'Customer approved ₹5,500 estimate via WhatsApp. Scheduled for laser back-glass machine work.',
+                'notes' => 'Customer approved ' . $currencySymbol . '5,500 estimate via WhatsApp. Scheduled for laser back-glass machine work.',
             ],
         ];
 

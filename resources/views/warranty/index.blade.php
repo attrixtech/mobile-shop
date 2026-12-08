@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'IMEI Warranty Registry - thrumble.mobile-shop')
+@section('title', 'IMEI Warranty Registry - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-4">

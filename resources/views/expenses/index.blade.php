@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Expenses - thrumble.mobile-shop')
+@section('title', 'Expenses - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3" x-data="{ expModal: false }">
@@ -25,7 +25,7 @@
                         <th>Category</th>
                         <th>Vendor / Payee</th>
                         <th>Branch</th>
-                        <th>Amount (₹)</th>
+                        <th>Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th>Payment Mode</th>
                         <th>Reference / Bill #</th>
                         <th>Logged By</th>
@@ -42,7 +42,7 @@
                             </td>
                             <td class="font-bold text-slate-900">{{ $e->vendor_name ?: '-' }}</td>
                             <td>{{ $e->branch?->name }}</td>
-                            <td class="font-bold text-rose-600 text-xs">₹{{ number_format($e->amount, 2) }}</td>
+                            <td class="font-bold text-rose-600 text-xs">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($e->amount, 2) }}</td>
                             <td>
                                 <span class="uppercase font-semibold text-[10px]">{{ $e->payment_method }}</span>
                             </td>
@@ -84,7 +84,7 @@
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Amount (₹) *</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Amount ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                         <input type="number" step="0.01" name="amount" required placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                     </div>
                     <div>

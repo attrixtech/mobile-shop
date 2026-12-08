@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Stock Movements Ledger - thrumble.mobile-shop')
+@section('title', 'Stock Movements Ledger - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3">

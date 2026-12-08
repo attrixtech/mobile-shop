@@ -1,10 +1,26 @@
+@php
+    $storeName = $company->name ?? config('branding.name');
+    $storeCity = $company->city ?: \App\Support\CountryProfile::city();
+    $storePhone = $company->phone ?: \App\Support\CountryProfile::phone();
+    $currencySymbol = \App\Support\CountryProfile::currencySymbol();
+    $taxLabel = \App\Support\CountryProfile::taxLabel();
+    $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+    $phoneCodeDigits = preg_replace('/[^0-9]/', '', \App\Support\CountryProfile::phoneCode());
+    $cleanPhone = preg_replace('/[^0-9]/', '', $storePhone);
+    $waPhone = str_starts_with($cleanPhone, $phoneCodeDigits) ? $cleanPhone : $phoneCodeDigits.$cleanPhone;
+    $bonusAmount = \App\Support\CountryProfile::formatMoney(\App\Support\CountryProfile::scaledAmount(15000), 0);
+    $flagshipPrice = \App\Support\CountryProfile::formatMoney(\App\Support\CountryProfile::scaledAmount(134900), 0);
+    $screenFrom = \App\Support\CountryProfile::formatMoney(\App\Support\CountryProfile::scaledAmount(1499), 0);
+    $batteryFrom = \App\Support\CountryProfile::formatMoney(\App\Support\CountryProfile::scaledAmount(999), 0);
+    $portFrom = \App\Support\CountryProfile::formatMoney(\App\Support\CountryProfile::scaledAmount(699), 0);
+@endphp
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $company->name ?? 'thrumble.mobile-shop' }} - Premier Smartphones, Accessories & Repairs</title>
-    <meta name="description" content="Shop latest smartphones, accessories, and instant device exchanges with certified repair services at {{ $company->name ?? 'thrumble.mobile-shop' }} Mumbai.">
+    <title>{{ $storeName }} - Premier Smartphones, Accessories & Repairs</title>
+    <meta name="description" content="Shop latest smartphones, accessories, and instant device exchanges with certified repair services at {{ $storeName }} {{ $storeCity }}.">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +37,7 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
             <div class="flex items-center gap-2 text-slate-300">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-950 tracking-wide uppercase">Festive Bonus</span>
-                <span>Get up to <strong>₹15,000 Exchange Bonus</strong> on old devices &bull; 0% Interest EMI Available</span>
+                <span>Get up to <strong>{{ $bonusAmount }} Exchange Bonus</strong> on old devices &bull; 0% Interest EMI Available</span>
             </div>
             <div class="flex items-center gap-4 text-slate-400 text-[11px]">
                 <span class="hidden md:inline-flex items-center gap-1">
@@ -30,7 +46,7 @@
                 </span>
                 <span class="inline-flex items-center gap-1 text-slate-300">
                     <svg class="w-3.5 h-3.5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"/></svg>
-                    {{ $company->phone ?? '+91 98201 54321' }}
+                    {{ $storePhone }}
                 </span>
             </div>
         </div>
@@ -41,18 +57,22 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
             <!-- Brand Logo -->
             <a href="{{ route('shop.index') }}" class="flex items-center gap-3 group shrink-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-sky-500 text-white flex items-center justify-center font-black text-xl shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform shrink-0">
-                    T
-                </div>
+                @if(config('branding.logo'))
+                    <img src="{{ asset(config('branding.logo')) }}" alt="{{ $storeName }}" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                @else
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-sky-500 text-white flex items-center justify-center font-black text-xl shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform shrink-0">
+                        {{ strtoupper(substr($storeName, 0, 1)) }}
+                    </div>
+                @endif
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-display font-black text-slate-900 text-base sm:text-lg tracking-tight whitespace-nowrap">{{ $company->name ?? 'thrumble.mobile-shop' }}</span>
+                        <span class="font-display font-black text-slate-900 text-base sm:text-lg tracking-tight whitespace-nowrap">{{ $storeName }}</span>
                         <span class="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 whitespace-nowrap">
                             <svg class="w-3 h-3 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             Verified Retailer
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-500 font-medium hidden sm:block whitespace-nowrap">Mumbai's Trusted Multi-Brand Smart Store &bull; Andheri &amp; Bandra</p>
+                    <p class="text-[11px] text-slate-500 font-medium hidden sm:block whitespace-nowrap">{{ $storeCity }}'s Trusted Multi-Brand Smart Store &bull; {{ config('branding.tagline') }}</p>
                 </div>
             </a>
 
@@ -79,10 +99,7 @@
             <!-- Actions: WhatsApp Inquiry & Login -->
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 @if($company && $company->phone)
-                    @php
-                        $cleanPhone = preg_replace('/[^0-9]/', '', $company->phone);
-                    @endphp
-                    <a href="https://wa.me/{{ str_starts_with($cleanPhone, '91') ? $cleanPhone : '91'.$cleanPhone }}?text=Hello%20{{ urlencode($company->name ?? 'thrumble.mobile-shop') }},%20I%20am%20interested%20in%20purchasing%20a%20phone%20or%20booking%20a%20repair." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition-all hover:shadow-emerald-600/30 whitespace-nowrap shrink-0">
+                    <a href="https://wa.me/{{ $waPhone }}?text=Hello%20{{ urlencode($storeName) }},%20I%20am%20interested%20in%20purchasing%20a%20phone%20or%20booking%20a%20repair." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition-all hover:shadow-emerald-600/30 whitespace-nowrap shrink-0">
                         <span class="relative flex h-2 w-2">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-100"></span>
@@ -125,7 +142,7 @@
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/30 text-indigo-300 text-xs font-semibold backdrop-blur-sm">
                         <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-                        Authorised Multi-Brand Retailer &bull; Mumbai Stores
+                        Authorised Multi-Brand Retailer &bull; {{ $storeCity }} Stores
                     </div>
 
                     <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.15] text-white">
@@ -136,7 +153,7 @@
                     </h1>
 
                     <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed font-normal mx-auto lg:mx-0">
-                        Explore the newest iPhones, Samsung Galaxy, OnePlus &amp; premium audio gear. Instant trade-in valuations, 0% finance, and same-day certified 30-minute repair service with official GST invoice.
+                        Explore the newest iPhones, Samsung Galaxy, OnePlus &amp; premium audio gear. Instant trade-in valuations, 0% finance, and same-day certified 30-minute repair service with official {{ $taxLabel }} invoice.
                     </p>
 
                     <!-- CTA Buttons -->
@@ -163,12 +180,12 @@
                             <div class="text-xs text-slate-400">Fast Repair Turnaround</div>
                         </div>
                         <div class="space-y-1">
-                            <div class="text-xl sm:text-2xl font-black font-display text-amber-400">₹15K</div>
+                            <div class="text-xl sm:text-2xl font-black font-display text-amber-400">{{ $bonusAmount }}</div>
                             <div class="text-xs text-slate-400">Max Trade-In Bonus</div>
                         </div>
                         <div class="space-y-1">
-                            <div class="text-xl sm:text-2xl font-black font-display text-sky-400">2 Stores</div>
-                            <div class="text-xs text-slate-400">Andheri &amp; Bandra Hubs</div>
+                            <div class="text-xl sm:text-2xl font-black font-display text-sky-400">{{ $branches->count() ?: 2 }} Stores</div>
+                            <div class="text-xs text-slate-400">{{ $storeCity }} Hubs</div>
                         </div>
                     </div>
                 </div>
@@ -225,10 +242,10 @@
                         <div class="mt-4 pt-4 border-t border-slate-700/60 flex items-center justify-between">
                             <div>
                                 <span class="text-[11px] text-slate-400 block">Store Offer Price</span>
-                                <div class="text-2xl font-extrabold text-white">₹1,34,900</div>
+                                <div class="text-2xl font-extrabold text-white">{{ $flagshipPrice }}</div>
                             </div>
                             @if($company && $company->phone)
-                                <a href="https://wa.me/{{ str_starts_with($cleanPhone, '91') ? $cleanPhone : '91'.$cleanPhone }}?text=Hi,%20is%20the%20iPhone%2016%20Pro%20Max%20available%20in-store?" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-md shadow-emerald-600/30">
+                                <a href="https://wa.me/{{ $waPhone }}?text=Hi,%20is%20the%20iPhone%2016%20Pro%20Max%20available%20in-store?" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-md shadow-emerald-600/30">
                                     Inquire Deal
                                 </a>
                             @endif
@@ -439,12 +456,12 @@
                             <div>
                                 <div class="text-[10px] text-slate-400 uppercase tracking-wide">Special Offer</div>
                                 <div class="text-lg font-black font-display text-slate-900">
-                                    ₹{{ number_format($prod->selling_price, 2) }}
+                                    {{ $currencySymbol }}{{ number_format($prod->selling_price, 2) }}
                                 </div>
                             </div>
                             <div class="text-right">
-                                <span class="text-xs text-slate-400 line-through">₹{{ number_format($approxMrp, 0) }}</span>
-                                <span class="block text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.2 rounded">Save ₹{{ number_format($discount, 0) }}</span>
+                                <span class="text-xs text-slate-400 line-through">{{ $currencySymbol }}{{ number_format($approxMrp, 0) }}</span>
+                                <span class="block text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.2 rounded">Save {{ $currencySymbol }}{{ number_format($discount, 0) }}</span>
                             </div>
                         </div>
 
@@ -452,9 +469,9 @@
                         <div class="grid grid-cols-2 gap-2 pt-1">
                             @if($company && $company->phone)
                                 @php
-                                    $inquiryMsg = "Hello " . ($company->name ?? 'thrumble.mobile-shop') . ", I would like to inquire about " . $prod->name . " (Price: Rs " . number_format($prod->selling_price, 2) . ") in-store stock.";
+                                    $inquiryMsg = "Hello " . $storeName . ", I would like to inquire about " . $prod->name . " (Price: " . $currencySymbol . number_format($prod->selling_price, 2) . ") in-store stock.";
                                 @endphp
-                                <a href="https://wa.me/{{ str_starts_with($cleanPhone, '91') ? $cleanPhone : '91'.$cleanPhone }}?text={{ urlencode($inquiryMsg) }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-bold transition shadow-xs">
+                                <a href="https://wa.me/{{ $waPhone }}?text={{ urlencode($inquiryMsg) }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-bold transition shadow-xs">
                                     <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.353.101.174.45 0.743.966 1.203.664.591 1.224.774 1.397.86.173.087.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/></svg>
                                     <span>Inquire</span>
                                 </a>
@@ -499,7 +516,7 @@
                     </span>
                     <h2 class="font-display font-black text-2xl sm:text-4xl tracking-tight leading-snug">
                         Upgrade Your Old Smartphone. <br>
-                        <span class="text-amber-300">Get Up to ₹15,000 Exchange Bonus.</span>
+                        <span class="text-amber-300">Get Up to {{ $bonusAmount }} Exchange Bonus.</span>
                     </h2>
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
                         Don't let your old device sit in a drawer. Bring any working smartphone, iPhone, or iPad to our stores. Our automated diagnostic checklist evaluates your phone in 5 minutes and offers instant store credit or bank transfer.
@@ -549,7 +566,7 @@
                         </div>
 
                         @if($company && $company->phone)
-                            <a href="https://wa.me/{{ str_starts_with($cleanPhone, '91') ? $cleanPhone : '91'.$cleanPhone }}?text=Hello%20{{ urlencode($company->name ?? 'thrumble.mobile-shop') }},%20I%20want%20to%20get%20an%20exchange%20quote%20for%20my%20old%20phone." target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/30 transition">
+                            <a href="https://wa.me/{{ $waPhone }}?text=Hello%20{{ urlencode($storeName) }},%20I%20want%20to%20get%20an%20exchange%20quote%20for%20my%20old%20phone." target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/30 transition">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.353.101.174.45 0.743.966 1.203.664.591 1.224.774 1.397.86.173.087.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z"/></svg>
                                 <span>Get Exchange Quote on WhatsApp</span>
                             </a>
@@ -572,7 +589,7 @@
                     <span class="text-indigo-600">Fixed in 30 Minutes In-Store.</span>
                 </h2>
                 <p class="text-slate-500 text-xs sm:text-sm">
-                    Walk in to either of our Mumbai service centers. Genuine grade-A OEM screens, factory batteries, and micro-soldering repairs with a 90-day comprehensive service warranty.
+                    Walk in to any of our {{ $storeCity }} service centers. Genuine grade-A OEM screens, factory batteries, and micro-soldering repairs with a 90-day comprehensive service warranty.
                 </p>
             </div>
 
@@ -585,7 +602,7 @@
                     </div>
                     <h3 class="font-bold text-slate-900 text-base mb-1">Display &amp; Glass Repair</h3>
                     <p class="text-xs text-slate-500 leading-relaxed mb-4">Original OLED &amp; high-refresh LCD panels for iPhone, Samsung, and OnePlus. 30-min turnaround.</p>
-                    <span class="text-xs font-bold text-indigo-600">From ₹1,499 &bull; 90-Day Warranty</span>
+                    <span class="text-xs font-bold text-indigo-600">From {{ $screenFrom }} &bull; 90-Day Warranty</span>
                 </div>
 
                 <!-- Battery Replacement -->
@@ -595,7 +612,7 @@
                     </div>
                     <h3 class="font-bold text-slate-900 text-base mb-1">Battery Health Restoration</h3>
                     <p class="text-xs text-slate-500 leading-relaxed mb-4">Brand new high-density OEM batteries to restore 100% capacity and peak performance.</p>
-                    <span class="text-xs font-bold text-emerald-600">From ₹999 &bull; Instant Calibration</span>
+                    <span class="text-xs font-bold text-emerald-600">From {{ $batteryFrom }} &bull; Instant Calibration</span>
                 </div>
 
                 <!-- Charging & Port Fix -->
@@ -605,7 +622,7 @@
                     </div>
                     <h3 class="font-bold text-slate-900 text-base mb-1">Charging Port &amp; Mic</h3>
                     <p class="text-xs text-slate-500 leading-relaxed mb-4">Fast repair for loose Type-C/Lightning connectors, moisture damage, and ear speaker issues.</p>
-                    <span class="text-xs font-bold text-amber-600">From ₹699 &bull; Same Day Ready</span>
+                    <span class="text-xs font-bold text-amber-600">From {{ $portFrom }} &bull; Same Day Ready</span>
                 </div>
 
                 <!-- Motherboard & Logic Board -->
@@ -631,7 +648,7 @@
                     </div>
                 </div>
                 @if($company && $company->phone)
-                    <a href="https://wa.me/{{ str_starts_with($cleanPhone, '91') ? $cleanPhone : '91'.$cleanPhone }}?text=Hello,%20I%20want%20to%20check%20my%20repair%20ticket%20status." target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition shrink-0">
+                    <a href="https://wa.me/{{ $waPhone }}?text=Hello,%20I%20want%20to%20check%20my%20repair%20ticket%20status." target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition shrink-0">
                         Check Ticket Status on WhatsApp
                     </a>
                 @endif
@@ -645,7 +662,7 @@
             <div class="text-center max-w-2xl mx-auto space-y-2 mb-10">
                 <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Visit Our Experience Centers</span>
                 <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900">
-                    Two Convenient Mumbai Storefronts
+                    Our Convenient {{ $storeCity }} Storefronts
                 </h2>
                 <p class="text-xs text-slate-500">
                     Touch, feel, and test devices before buying. Complimentary screen guards and data transfer with every new smartphone.
@@ -674,23 +691,24 @@
                             </div>
                             <div class="flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                                <span class="font-semibold text-slate-800">{{ $branch->phone ?: ($company->phone ?? '+91 98201 54321') }}</span>
+                                <span class="font-semibold text-slate-800">{{ $branch->phone ?: $storePhone }}</span>
                             </div>
                         </div>
 
                         <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
                             <span class="text-[11px] text-slate-400">Services: Sales, Exchange &amp; Repairs</span>
                             @php
-                                $bPhone = preg_replace('/[^0-9]/', '', $branch->phone ?: ($company->phone ?? '9820154321'));
+                                $bPhone = preg_replace('/[^0-9]/', '', $branch->phone ?: $storePhone);
+                                $bWaPhone = str_starts_with($bPhone, $phoneCodeDigits) ? $bPhone : $phoneCodeDigits.$bPhone;
                             @endphp
-                            <a href="https://wa.me/{{ str_starts_with($bPhone, '91') ? $bPhone : '91'.$bPhone }}?text=Hello%20{{ urlencode($branch->name) }},%20I%20am%20visiting%20your%20store." target="_blank" rel="noopener" class="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+                            <a href="https://wa.me/{{ $bWaPhone }}?text=Hello%20{{ urlencode($branch->name) }},%20I%20am%20visiting%20your%20store." target="_blank" rel="noopener" class="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
                                 WhatsApp Store &rarr;
                             </a>
                         </div>
                     </div>
                 @empty
                     <div class="col-span-2 bg-white rounded-3xl p-6 text-center text-slate-500">
-                        {{ $company->address ?? 'Mumbai, Maharashtra' }}
+                        {{ $company->address ?: \App\Support\CountryProfile::fullAddress() }}
                     </div>
                 @endforelse
             </div>
@@ -704,16 +722,20 @@
                 <!-- Col 1: Store Intro -->
                 <div class="space-y-3 md:col-span-1">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-black text-base">
-                            T
-                        </div>
-                        <span class="font-display font-bold text-white text-base">{{ $company->name ?? 'thrumble.mobile-shop' }}</span>
+                        @if(config('branding.logo'))
+                            <img src="{{ asset(config('branding.logo')) }}" alt="{{ $storeName }}" class="w-8 h-8 rounded-lg object-contain">
+                        @else
+                            <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-black text-base">
+                                {{ strtoupper(substr($storeName, 0, 1)) }}
+                            </div>
+                        @endif
+                        <span class="font-display font-bold text-white text-base">{{ $storeName }}</span>
                     </div>
                     <p class="text-[11px] text-slate-400 leading-relaxed">
-                        {{ $company->legal_name ?? 'thrumble.mobile-shop Retail India Pvt Ltd' }}. Premium multi-brand smartphone retail, verified accessories, certified repairs, and smartphone buyback.
+                        {{ $company->legal_name ?? $storeName }}. Premium multi-brand smartphone retail, verified accessories, certified repairs, and smartphone buyback.
                     </p>
                     <div class="text-[10px] text-slate-500 font-mono">
-                        GSTIN: {{ $company->gstin ?? '27AABCU9603R1ZM' }}
+                        {{ $taxIdLabel }}: {{ $company->gstin ?: \App\Support\CountryProfile::taxId() }}
                     </div>
                 </div>
 
@@ -757,14 +779,30 @@
             </div>
 
             <div class="mt-10 pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
-                <p>&copy; {{ date('Y') }} {{ $company->name ?? 'thrumble.mobile-shop' }}. All rights reserved.</p>
-                <p class="text-slate-400 text-center sm:text-right">
-                    Powered by <span class="text-slate-200 font-semibold">thrumble.mobile-shop</span>
-                    &bull;
-                    Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 transition">Attrix Technologies</a>
-                    &bull;
-                    Marketed by <a href="https://www.infusionn.in" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 transition">Infusionn Pvt. Ltd.</a>
-                </p>
+                <p>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . $storeName . '. All rights reserved.') }}</p>
+                @if(config('branding.powered_by') || (config('branding.footer.show_credits') && (config('branding.footer.credit_text') || config('branding.footer.secondary_credit_text'))))
+                    <p class="text-slate-400 text-center sm:text-right">
+                        @if(config('branding.powered_by'))
+                            <span class="text-slate-200 font-semibold">{{ config('branding.powered_by') }}</span>
+                        @endif
+                        @if(config('branding.footer.show_credits') && config('branding.footer.credit_text'))
+                            @if(config('branding.powered_by')) &bull; @endif
+                            @if(config('branding.footer.credit_url'))
+                                <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 transition">{{ config('branding.footer.credit_text') }}</a>
+                            @else
+                                <span class="text-slate-200">{{ config('branding.footer.credit_text') }}</span>
+                            @endif
+                        @endif
+                        @if(config('branding.footer.show_credits') && config('branding.footer.secondary_credit_text'))
+                            &bull;
+                            @if(config('branding.footer.secondary_credit_url'))
+                                <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 transition">{{ config('branding.footer.secondary_credit_text') }}</a>
+                            @else
+                                <span class="text-slate-200">{{ config('branding.footer.secondary_credit_text') }}</span>
+                            @endif
+                        @endif
+                    </p>
+                @endif
             </div>
         </div>
     </footer>

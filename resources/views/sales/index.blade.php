@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sales Invoices - thrumble.mobile-shop')
+@section('title', 'Sales Invoices - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3">
@@ -79,9 +79,9 @@
                                     {{ $s->payment_method }}
                                 </span>
                             </td>
-                            <td>₹{{ number_format($s->subtotal - $s->discount_amount, 2) }}</td>
-                            <td>₹{{ number_format($s->tax_amount, 2) }}</td>
-                            <td class="font-bold text-slate-900">₹{{ number_format($s->grand_total, 2) }}</td>
+                            <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->subtotal - $s->discount_amount, 2) }}</td>
+                            <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->tax_amount, 2) }}</td>
+                            <td class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->grand_total, 2) }}</td>
                             <td>
                                 <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase
                                     {{ $s->status === 'completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' }}">

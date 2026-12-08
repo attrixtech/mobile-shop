@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'New Repair Job Card - thrumble.mobile-shop')
+@section('title', 'New Repair Job Card - ' . config('branding.name'))
 
 @section('content')
 <div class="max-w-3xl mx-auto space-y-4" x-data="repairCreateComponent()">
@@ -40,7 +40,7 @@
             <div class="space-y-2">
                 <!-- If No Customer Selected: Search Box -->
                 <div x-show="!selectedCustomer" class="relative">
-                    <label class="block font-semibold text-slate-700 mb-1">Search Customer by Name, Mobile Phone or GSTIN *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Search Customer by Name, Mobile Phone or {{ \App\Support\CountryProfile::taxIdLabel() }} *</label>
                     <div class="relative">
                         <input type="text" 
                                x-model="searchQuery" 
@@ -180,11 +180,11 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Estimated Repair Cost (₹)</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Estimated Repair Cost ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="estimated_cost" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Advance Received (₹)</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Advance Received ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="advance_paid" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
             </div>
@@ -246,7 +246,7 @@
                     </div>
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">City</label>
-                        <input type="text" x-model="newCustomer.city" placeholder="e.g. Mumbai" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
+                        <input type="text" x-model="newCustomer.city" placeholder="e.g. {{ \App\Support\CountryProfile::city() }}" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                     </div>
                 </div>
 
@@ -293,11 +293,11 @@
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Mobile Number *</label>
-                        <input type="text" x-model="newTechnician.phone" placeholder="+91 98201 11222" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs focus:bg-white focus:outline-none focus:border-indigo-500">
+                        <input type="text" x-model="newTechnician.phone" placeholder="{{ \App\Support\CountryProfile::samplePhone(0) }}" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs focus:bg-white focus:outline-none focus:border-indigo-500">
                     </div>
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Email (Optional)</label>
-                        <input type="email" x-model="newTechnician.email" placeholder="ramesh@thrumble.com" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs focus:bg-white focus:outline-none focus:border-indigo-500">
+                        <input type="email" x-model="newTechnician.email" placeholder="tech@{{ config('branding.domain') }}" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs focus:bg-white focus:outline-none focus:border-indigo-500">
                     </div>
                 </div>
 

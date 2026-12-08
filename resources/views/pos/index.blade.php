@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Point of Sale (POS) - thrumble.mobile-shop')
+@section('title', 'Point of Sale (POS) - ' . config('branding.name'))
 
 @section('content')
 <div x-data="posApp()" x-init="init()" class="h-[calc(100vh-5.5rem)] flex flex-col lg:flex-row gap-3">
@@ -80,7 +80,7 @@
 
                         <div class="mt-2 pt-1 border-t border-slate-100 flex items-center justify-between">
                             <div class="text-xs font-bold text-slate-900">
-                                ₹<span x-text="Number(p.selling_price).toLocaleString('en-IN')"></span>
+                                {{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="Number(p.selling_price).toLocaleString(@js(str_replace('_', '-', \App\Support\CountryProfile::currencyLocale())))"></span>
                             </div>
                             <span class="text-[10px] text-indigo-600 font-medium group-hover:translate-x-0.5 transition">+ Add</span>
                         </div>
@@ -122,7 +122,7 @@
                         <option value="">No trade-in applied</option>
                         @foreach($approvedExchanges as $ex)
                             <option value="{{ $ex->id }}" data-value="{{ $ex->approved_value }}">
-                                {{ $ex->old_brand }} {{ $ex->old_model }} (IMEI: {{ substr($ex->imei1, -6) }}) - ₹{{ number_format($ex->approved_value, 2) }}
+                                {{ $ex->old_brand }} {{ $ex->old_model }} (IMEI: {{ substr($ex->imei1, -6) }}) - {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($ex->approved_value, 2) }}
                             </option>
                         @endforeach
                     </select>
@@ -145,12 +145,12 @@
                         <div class="flex-1 pr-2">
                             <div class="font-semibold text-slate-900 text-xs leading-snug" x-text="item.name"></div>
                             <div class="text-[10px] text-slate-400">
-                                Rate: ₹<span x-text="Number(item.unit_price).toLocaleString('en-IN')"></span> | GST: <span x-text="item.gst_rate"></span>%
+                                Rate: {{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="Number(item.unit_price).toLocaleString(@js(str_replace('_', '-', \App\Support\CountryProfile::currencyLocale())))"></span> | GST: <span x-text="item.gst_rate"></span>%
                             </div>
                         </div>
                         <div class="text-right">
                             <div class="font-bold text-slate-900 text-xs">
-                                ₹<span x-text="Number(item.quantity * item.unit_price).toLocaleString('en-IN')"></span>
+                                {{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="Number(item.quantity * item.unit_price).toLocaleString(@js(str_replace('_', '-', \App\Support\CountryProfile::currencyLocale())))"></span>
                             </div>
                             <button @click="removeItem(idx)" class="text-[10px] text-rose-500 hover:text-rose-700">Remove</button>
                         </div>
@@ -185,15 +185,15 @@
         <div class="p-2.5 bg-slate-50 border-t border-slate-200 space-y-1 text-xs">
             <div class="flex justify-between text-slate-600">
                 <span>Subtotal (Excl. Tax):</span>
-                <span>₹<span x-text="subtotal.toFixed(2)"></span></span>
+                <span>{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="subtotal.toFixed(2)"></span></span>
             </div>
             <div class="flex justify-between text-slate-600">
                 <span>GST (CGST + SGST 18%):</span>
-                <span>₹<span x-text="totalTax.toFixed(2)"></span></span>
+                <span>{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="totalTax.toFixed(2)"></span></span>
             </div>
             <div x-show="exchangeAllowance > 0" class="flex justify-between text-emerald-600 font-medium">
                 <span>Trade-In Buyback Allowance:</span>
-                <span>-₹<span x-text="exchangeAllowance.toFixed(2)"></span></span>
+                <span>-{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="exchangeAllowance.toFixed(2)"></span></span>
             </div>
             <div class="flex justify-between text-slate-600">
                 <span>Bill Discount:</span>
@@ -201,7 +201,7 @@
             </div>
             <div class="flex justify-between font-bold text-sm text-slate-900 pt-1 border-t border-slate-200">
                 <span>Net Payable:</span>
-                <span class="text-indigo-600 text-base">₹<span x-text="grandTotal.toFixed(2)"></span></span>
+                <span class="text-indigo-600 text-base">{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="grandTotal.toFixed(2)"></span></span>
             </div>
         </div>
 
@@ -253,7 +253,7 @@
                 class="w-full py-2 px-3 rounded bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                <span x-text="isSubmitting ? 'Processing Bill...' : 'Complete & Print Invoice (₹' + grandTotal.toFixed(2) + ')'"></span>
+                <span x-text="isSubmitting ? 'Processing Bill...' : 'Complete & Print Invoice (' + @js(\App\Support\CountryProfile::currencySymbol()) + grandTotal.toFixed(2) + ')'"></span>
             </button>
         </div>
 

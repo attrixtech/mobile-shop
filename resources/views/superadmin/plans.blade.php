@@ -29,7 +29,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="form-label text-xs font-semibold text-slate-700">Price (₹) *</label>
+                        <label class="form-label text-xs font-semibold text-slate-700">Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                         <input type="number" step="0.01" name="price" class="form-input text-xs" required placeholder="4999.00" value="{{ old('price') }}">
                     </div>
                     <div>
@@ -68,7 +68,7 @@
                         <span class="badge badge-info text-[10px]">{{ $plan->tenants_count }} Subscribers</span>
                     </div>
                     <div class="mt-2">
-                        <span class="text-2xl font-extrabold text-slate-900">₹{{ number_format($plan->price) }}</span>
+                        <span class="text-2xl font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($plan->price) }}</span>
                         <span class="text-xs text-slate-400">/ {{ $plan->billing_interval }}</span>
                     </div>
                     <ul class="mt-3 space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">

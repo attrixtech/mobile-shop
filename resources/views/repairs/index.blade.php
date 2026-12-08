@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Repair Center - thrumble.mobile-shop')
+@section('title', 'Repair Center - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3">
@@ -58,7 +58,7 @@
                         <th>Device & Serial</th>
                         <th>Reported Problem</th>
                         <th>Technician</th>
-                        <th>Estimated / Final (₹)</th>
+                        <th>Estimated / Final ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th>Status</th>
                         <th class="text-right">Actions</th>
                     </tr>
@@ -85,9 +85,9 @@
                             </td>
                             <td>{{ $j->technician?->name ?: 'Unassigned' }}</td>
                             <td>
-                                <div class="font-bold text-slate-900">₹{{ number_format($j->final_cost ?: $j->estimated_cost, 2) }}</div>
+                                <div class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($j->final_cost ?: $j->estimated_cost, 2) }}</div>
                                 @if($j->advance_paid > 0)
-                                    <div class="text-[10px] text-emerald-600">Advance: ₹{{ number_format($j->advance_paid, 2) }}</div>
+                                    <div class="text-[10px] text-emerald-600">Advance: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($j->advance_paid, 2) }}</div>
                                 @endif
                             </td>
                             <td>

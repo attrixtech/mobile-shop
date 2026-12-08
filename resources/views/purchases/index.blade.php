@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Purchases & Goods Receipts - thrumble.mobile-shop')
+@section('title', 'Purchases & Goods Receipts - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3">
@@ -42,8 +42,8 @@
                             <td><span class="font-mono text-slate-600">{{ $p->supplier_invoice_no ?: '-' }}</span></td>
                             <td>{{ $p->invoice_date->format('d M, Y') }}</td>
                             <td>{{ $p->branch?->name }}</td>
-                            <td class="font-bold text-slate-900">₹{{ number_format($p->grand_total, 2) }}</td>
-                            <td class="text-emerald-600 font-medium">₹{{ number_format($p->paid_amount, 2) }}</td>
+                            <td class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->grand_total, 2) }}</td>
+                            <td class="text-emerald-600 font-medium">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->paid_amount, 2) }}</td>
                             <td>
                                 <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase
                                     {{ $p->payment_status === 'paid' ? 'bg-emerald-100 text-emerald-700' : '' }}

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Product Catalog - thrumble.mobile-shop')
+@section('title', 'Product Catalog - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3">
@@ -101,9 +101,9 @@
                                 </span>
                             </td>
                             <td class="font-mono text-slate-500">{{ $p->hsn_code }}</td>
-                            <td>₹{{ number_format($p->purchase_price, 2) }}</td>
-                            <td class="font-bold text-slate-900">₹{{ number_format($p->selling_price, 2) }}</td>
-                            <td class="text-slate-500">₹{{ number_format($p->mrp, 2) }}</td>
+                            <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->purchase_price, 2) }}</td>
+                            <td class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->selling_price, 2) }}</td>
+                            <td class="text-slate-500">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->mrp, 2) }}</td>
                             <td>
                                 @php $stock = $p->totalStockForBranch($branchId); @endphp
                                 <span class="px-2 py-0.5 rounded font-bold text-xs

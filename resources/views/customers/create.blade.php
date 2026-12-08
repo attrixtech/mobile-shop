@@ -45,12 +45,12 @@
                 </select>
             </div>
             <div>
-                <label class="form-label text-xs font-semibold text-slate-700">GSTIN (Optional for B2B)</label>
+                <label class="form-label text-xs font-semibold text-slate-700">{{ \App\Support\CountryProfile::taxIdLabel() }} (Optional for B2B)</label>
                 <input type="text" name="gstin" class="form-input text-xs uppercase" placeholder="27AAAAA0000A1Z5" value="{{ old('gstin') }}" maxlength="15">
                 @error('gstin')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
             </div>
             <div>
-                <label class="form-label text-xs font-semibold text-slate-700">Credit Limit (₹)</label>
+                <label class="form-label text-xs font-semibold text-slate-700">Credit Limit ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                 <input type="number" step="0.01" name="credit_limit" class="form-input text-xs" placeholder="0.00" value="{{ old('credit_limit', 0) }}">
             </div>
         </div>
@@ -64,11 +64,11 @@
                 </div>
                 <div>
                     <label class="form-label text-xs font-semibold text-slate-700">City</label>
-                    <input type="text" name="city" class="form-input text-xs" placeholder="e.g. Mumbai" value="{{ old('city') }}">
+                    <input type="text" name="city" class="form-input text-xs" placeholder="e.g. {{ \App\Support\CountryProfile::city() }}" value="{{ old('city') }}">
                 </div>
                 <div>
-                    <label class="form-label text-xs font-semibold text-slate-700">State</label>
-                    <input type="text" name="state" class="form-input text-xs" placeholder="Maharashtra" value="{{ old('state', 'Maharashtra') }}">
+                    <label class="form-label text-xs font-semibold text-slate-700">State / Region</label>
+                    <input type="text" name="state" class="form-input text-xs" placeholder="{{ \App\Support\CountryProfile::state() }}" value="{{ old('state', \App\Support\CountryProfile::state()) }}">
                 </div>
                 <div>
                     <label class="form-label text-xs font-semibold text-slate-700">State Code (GST)</label>

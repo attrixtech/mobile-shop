@@ -72,19 +72,19 @@
             <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-2 pb-1 border-b border-slate-100">2. Pricing, GST & Stock Controls</h3>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Purchase Cost (₹) *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Purchase Cost ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="purchase_price" value="{{ old('purchase_price', $product->purchase_price) }}" required class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Selling Price (₹) *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Selling Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="selling_price" value="{{ old('selling_price', $product->selling_price) }}" required class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">MRP (₹)</label>
+                    <label class="block font-semibold text-slate-700 mb-1">MRP ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="mrp" value="{{ old('mrp', $product->mrp) }}" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Wholesale (₹)</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Wholesale ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="wholesale_price" value="{{ old('wholesale_price', $product->wholesale_price) }}" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
             </div>

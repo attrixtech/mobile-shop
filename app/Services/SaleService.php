@@ -67,7 +67,7 @@ class SaleService
                     [
                         'name' => $data['customer_name'] ?? 'Walk-in Customer',
                         'email' => $data['customer_email'] ?? null,
-                        'state' => $data['customer_state'] ?? 'Maharashtra',
+                        'state' => $data['customer_state'] ?? \App\Support\CountryProfile::state(),
                         'state_code' => $data['customer_state_code'] ?? $sellerStateCode,
                     ]
                 );

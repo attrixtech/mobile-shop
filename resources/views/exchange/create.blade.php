@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Evaluate Device - thrumble.mobile-shop')
+@section('title', 'Evaluate Device - ' . config('branding.name'))
 
 @section('content')
 <div class="max-w-3xl mx-auto space-y-4">
@@ -122,11 +122,11 @@
             <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-2 pb-1 border-b border-slate-100">4. Valuation & Resale Inventory Setup</h3>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Estimated Value (₹) *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Estimated Value ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="estimated_value" required placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Approved Trade-In Value (₹) *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Approved Trade-In Value ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="approved_value" required placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>
@@ -139,7 +139,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Expected Resale Price (₹) *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Expected Resale Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="expected_selling_price" required placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
             </div>

@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'thrumble.mobile-shop'),
+    'name' => env('APP_NAME', 'Mobile Retail Suite'),
 
     /*
     |--------------------------------------------------------------------------

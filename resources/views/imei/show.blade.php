@@ -51,7 +51,7 @@
                     <div>Purchase Order: <a href="{{ route('purchases.show', $imei->purchase_id) }}" class="text-indigo-600 font-bold hover:underline">{{ $imei->purchase->purchase_number }}</a></div>
                     <div>Purchase Date: {{ $imei->purchase->invoice_date->format('d M, Y') }}</div>
                 @endif
-                <div>Purchase Cost: <strong>₹{{ number_format($imei->purchase_cost, 2) }}</strong></div>
+                <div>Purchase Cost: <strong>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($imei->purchase_cost, 2) }}</strong></div>
                 <div>Current Location: <strong>{{ $imei->branch?->name }}</strong></div>
             </div>
         </div>

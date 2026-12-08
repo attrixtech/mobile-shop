@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Journal Entries - thrumble.mobile-shop')
+@section('title', 'Journal Entries - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3">
@@ -40,8 +40,8 @@
                             <th style="width: 15%;">Account Code</th>
                             <th style="width: 35%;">Account Name</th>
                             <th style="width: 25%;">Line Description</th>
-                            <th style="width: 12%;" class="text-right">Debit (₹)</th>
-                            <th style="width: 13%;" class="text-right">Credit (₹)</th>
+                            <th style="width: 12%;" class="text-right">Debit ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                            <th style="width: 13%;" class="text-right">Credit ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -62,8 +62,8 @@
                     <tfoot class="bg-slate-50 font-bold border-t border-slate-200">
                         <tr>
                             <td colspan="3" class="text-right uppercase text-[10px] text-slate-500">Balanced Totals:</td>
-                            <td class="text-right font-mono text-indigo-700">₹{{ number_format($je->totalDebit(), 2) }}</td>
-                            <td class="text-right font-mono text-indigo-700">₹{{ number_format($je->totalCredit(), 2) }}</td>
+                            <td class="text-right font-mono text-indigo-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($je->totalDebit(), 2) }}</td>
+                            <td class="text-right font-mono text-indigo-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($je->totalCredit(), 2) }}</td>
                         </tr>
                     </tfoot>
                 </table>

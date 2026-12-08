@@ -28,23 +28,23 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="card p-3 bg-white">
             <span class="text-xs text-slate-500 font-medium">Total Sales Revenue</span>
-            <div class="text-lg font-bold text-slate-800 mt-1">₹{{ number_format($revenue, 2) }}</div>
+            <div class="text-lg font-bold text-slate-800 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($revenue, 2) }}</div>
             <span class="text-[10px] text-slate-400">Net billing revenue</span>
         </div>
         <div class="card p-3 bg-white">
             <span class="text-xs text-slate-500 font-medium">Cost of Goods Sold (COGS)</span>
-            <div class="text-lg font-bold text-amber-600 mt-1">₹{{ number_format($cogs, 2) }}</div>
+            <div class="text-lg font-bold text-amber-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($cogs, 2) }}</div>
             <span class="text-[10px] text-amber-700">Cost of sold hardware</span>
         </div>
         <div class="card p-3 bg-white">
             <span class="text-xs text-slate-500 font-medium">Gross Profit</span>
-            <div class="text-lg font-bold text-emerald-600 mt-1">₹{{ number_format($grossProfit, 2) }}</div>
+            <div class="text-lg font-bold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($grossProfit, 2) }}</div>
             <span class="text-[10px] font-semibold text-emerald-700">{{ $grossMarginPercent }}% Gross Margin</span>
         </div>
         <div class="card p-3 bg-white">
             <span class="text-xs text-slate-500 font-medium">Net Profit (EBITDA)</span>
             <div class="text-lg font-bold {{ $netProfit >= 0 ? 'text-indigo-600' : 'text-red-600' }} mt-1">
-                ₹{{ number_format($netProfit, 2) }}
+                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($netProfit, 2) }}
             </div>
             <span class="text-[10px] font-semibold {{ $netProfit >= 0 ? 'text-indigo-700' : 'text-red-700' }}">
                 {{ $netMarginPercent }}% Net Margin
@@ -60,23 +60,23 @@
             <div class="space-y-3 text-xs">
                 <div class="flex justify-between py-1.5 border-b border-slate-50 font-medium">
                     <span class="text-slate-700">(+) Gross Sales Revenue</span>
-                    <span class="text-slate-900 font-semibold">₹{{ number_format($revenue, 2) }}</span>
+                    <span class="text-slate-900 font-semibold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($revenue, 2) }}</span>
                 </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-50 font-medium">
                     <span class="text-slate-700">(-) Direct Hardware Purchase Cost (COGS)</span>
-                    <span class="text-amber-600 font-semibold">₹{{ number_format($cogs, 2) }}</span>
+                    <span class="text-amber-600 font-semibold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($cogs, 2) }}</span>
                 </div>
                 <div class="flex justify-between py-2 border-b border-slate-200 font-bold bg-slate-50 px-2 rounded">
                     <span class="text-emerald-700">(=) Gross Profit</span>
-                    <span class="text-emerald-700">₹{{ number_format($grossProfit, 2) }} ({{ $grossMarginPercent }}%)</span>
+                    <span class="text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($grossProfit, 2) }} ({{ $grossMarginPercent }}%)</span>
                 </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-50 font-medium">
                     <span class="text-slate-700">(-) Operating & Store Expenses</span>
-                    <span class="text-red-500 font-semibold">₹{{ number_format($expenses, 2) }}</span>
+                    <span class="text-red-500 font-semibold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($expenses, 2) }}</span>
                 </div>
                 <div class="flex justify-between py-2.5 font-bold text-sm bg-indigo-50 text-indigo-900 px-2 rounded">
                     <span>(=) Estimated Net Profit</span>
-                    <span>₹{{ number_format($netProfit, 2) }}</span>
+                    <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($netProfit, 2) }}</span>
                 </div>
             </div>
         </div>

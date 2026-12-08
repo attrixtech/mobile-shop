@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Chart of Accounts - thrumble.mobile-shop')
+@section('title', 'Chart of Accounts - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-4">
@@ -32,7 +32,7 @@
                         <th>Account Name</th>
                         <th>Primary Type</th>
                         <th>Subtype Classification</th>
-                        <th class="text-right">Current Ledger Balance (₹)</th>
+                        <th class="text-right">Current Ledger Balance ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -52,7 +52,7 @@
                             </td>
                             <td class="text-slate-500 capitalize">{{ str_replace('_', ' ', $acc->subtype ?: '-') }}</td>
                             <td class="text-right font-mono font-bold text-slate-900 text-sm">
-                                ₹{{ number_format($acc->balance, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($acc->balance, 2) }}
                             </td>
                         </tr>
                     @empty

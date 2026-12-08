@@ -29,7 +29,7 @@
         </div>
         <div class="card p-3 bg-white">
             <span class="text-xs text-slate-500 font-medium">Total Inventory Valuation</span>
-            <div class="text-lg font-bold text-emerald-600 mt-1">₹{{ number_format($valuation, 2) }}</div>
+            <div class="text-lg font-bold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($valuation, 2) }}</div>
             <span class="text-[10px] text-emerald-700">Calculated at purchase cost</span>
         </div>
         <div class="card p-3 bg-white">
@@ -53,9 +53,9 @@
                         <th class="text-left py-2 px-3">Brand / Category</th>
                         <th class="text-left py-2 px-3">Variant</th>
                         <th class="text-left py-2 px-3">Branch</th>
-                        <th class="text-right py-2 px-3">Unit Cost (₹)</th>
+                        <th class="text-right py-2 px-3">Unit Cost ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="text-right py-2 px-3">Qty in Stock</th>
-                        <th class="text-right py-2 px-3">Asset Value (₹)</th>
+                        <th class="text-right py-2 px-3">Asset Value ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -78,12 +78,12 @@
                             {{ $item->variant ? $item->variant->name : 'Standard' }}
                         </td>
                         <td class="py-2 px-3 text-slate-600">{{ $item->branch->name ?? '—' }}</td>
-                        <td class="py-2 px-3 text-right text-slate-600">₹{{ number_format($cost, 2) }}</td>
+                        <td class="py-2 px-3 text-right text-slate-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($cost, 2) }}</td>
                         <td class="py-2 px-3 text-right font-bold {{ $item->quantity <= 3 ? 'text-amber-600' : 'text-slate-800' }}">
                             {{ $item->quantity }}
                         </td>
                         <td class="py-2 px-3 text-right font-semibold text-emerald-600">
-                            ₹{{ number_format($lineValuation, 2) }}
+                            {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($lineValuation, 2) }}
                         </td>
                     </tr>
                     @empty

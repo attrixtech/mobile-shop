@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Add Supplier - thrumble.mobile-shop')
+@section('title', 'Add Supplier - ' . config('branding.name'))
 
 @section('content')
 <div class="max-w-2xl mx-auto space-y-4">
@@ -38,8 +38,8 @@
 
         <div class="grid grid-cols-2 gap-3">
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">GSTIN</label>
-                <input type="text" name="gstin" placeholder="15-digit GSTIN" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 font-mono text-xs">
+                <label class="block font-semibold text-slate-700 mb-1">{{ \App\Support\CountryProfile::taxIdLabel() }}</label>
+                <input type="text" name="gstin" placeholder="15-digit {{ \App\Support\CountryProfile::taxIdLabel() }}" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 font-mono text-xs">
             </div>
             <div>
                 <label class="block font-semibold text-slate-700 mb-1">Email</label>
@@ -55,11 +55,11 @@
         <div class="grid grid-cols-3 gap-2">
             <div>
                 <label class="block font-semibold text-slate-700 mb-1">City</label>
-                <input type="text" name="city" value="Mumbai" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
+                <input type="text" name="city" value="{{ \App\Support\CountryProfile::city() }}" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
             </div>
             <div>
-                <label class="block font-semibold text-slate-700 mb-1">State</label>
-                <input type="text" name="state" value="Maharashtra" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
+                <label class="block font-semibold text-slate-700 mb-1">State / Region</label>
+                <input type="text" name="state" value="{{ \App\Support\CountryProfile::state() }}" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
             </div>
             <div>
                 <label class="block font-semibold text-slate-700 mb-1">State Code</label>
@@ -68,7 +68,7 @@
         </div>
 
         <div>
-            <label class="block font-semibold text-slate-700 mb-1">Opening Payable Balance (₹)</label>
+            <label class="block font-semibold text-slate-700 mb-1">Opening Payable Balance ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
             <input type="number" step="0.01" name="opening_balance" value="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
         </div>
 

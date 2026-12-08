@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'IMEI Registry & Serial Tracking - thrumble.mobile-shop')
+@section('title', 'IMEI Registry & Serial Tracking - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3" x-data="{ addModal: false, statusModal: false, selectedImei: null }">
@@ -78,7 +78,7 @@
                                 @endif
                             </td>
                             <td><span class="text-slate-600 font-medium">{{ $im->branch?->name }}</span></td>
-                            <td>₹{{ number_format($im->purchase_cost, 2) }}</td>
+                            <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($im->purchase_cost, 2) }}</td>
                             <td>
                                 <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase
                                     {{ $im->status === 'in_stock' ? 'bg-emerald-100 text-emerald-700' : '' }}
@@ -156,7 +156,7 @@
                     <select name="product_id" required class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                         <option value="">-- Choose Serialized Product --</option>
                         @foreach($products as $p)
-                            <option value="{{ $p->id }}">{{ $p->name }} (Cost: ₹{{ number_format($p->purchase_price, 2) }})</option>
+                            <option value="{{ $p->id }}">{{ $p->name }} (Cost: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->purchase_price, 2) }})</option>
                         @endforeach
                     </select>
                 </div>

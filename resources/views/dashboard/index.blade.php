@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Business Dashboard - thrumble.mobile-shop')
+@section('title', 'Business Dashboard - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-4">
@@ -32,7 +32,7 @@
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5">
         <div class="bg-white rounded border border-slate-200 p-2.5 shadow-sm">
             <div class="text-[11px] font-medium text-slate-500">Today's Sales</div>
-            <div class="text-base font-bold text-slate-900 mt-0.5">₹{{ number_format($todaySales, 2) }}</div>
+            <div class="text-base font-bold text-slate-900 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($todaySales, 2) }}</div>
             <div class="text-[10px] text-emerald-600 font-medium mt-0.5 flex items-center">
                 <span>Gross Revenue</span>
             </div>
@@ -40,31 +40,31 @@
 
         <div class="bg-white rounded border border-slate-200 p-2.5 shadow-sm">
             <div class="text-[11px] font-medium text-slate-500">Today's Purchases</div>
-            <div class="text-base font-bold text-slate-900 mt-0.5">₹{{ number_format($todayPurchases, 2) }}</div>
+            <div class="text-base font-bold text-slate-900 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($todayPurchases, 2) }}</div>
             <div class="text-[10px] text-slate-400 mt-0.5">GRN Received</div>
         </div>
 
         <div class="bg-white rounded border border-slate-200 p-2.5 shadow-sm">
             <div class="text-[11px] font-medium text-slate-500">Gross Profit</div>
-            <div class="text-base font-bold text-emerald-600 mt-0.5">₹{{ number_format($grossProfit, 2) }}</div>
+            <div class="text-base font-bold text-emerald-600 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($grossProfit, 2) }}</div>
             <div class="text-[10px] text-slate-400 mt-0.5">Total Margin</div>
         </div>
 
         <div class="bg-white rounded border border-slate-200 p-2.5 shadow-sm">
             <div class="text-[11px] font-medium text-slate-500">Customer Dues</div>
-            <div class="text-base font-bold text-amber-600 mt-0.5">₹{{ number_format($customerReceivables, 2) }}</div>
+            <div class="text-base font-bold text-amber-600 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customerReceivables, 2) }}</div>
             <div class="text-[10px] text-slate-400 mt-0.5">Receivables</div>
         </div>
 
         <div class="bg-white rounded border border-slate-200 p-2.5 shadow-sm">
             <div class="text-[11px] font-medium text-slate-500">Supplier Dues</div>
-            <div class="text-base font-bold text-rose-600 mt-0.5">₹{{ number_format($supplierPayables, 2) }}</div>
+            <div class="text-base font-bold text-rose-600 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($supplierPayables, 2) }}</div>
             <div class="text-[10px] text-slate-400 mt-0.5">Payables</div>
         </div>
 
         <div class="bg-white rounded border border-slate-200 p-2.5 shadow-sm">
             <div class="text-[11px] font-medium text-slate-500">Inventory Valuation</div>
-            <div class="text-base font-bold text-indigo-600 mt-0.5">₹{{ number_format($inventoryValuation, 2) }}</div>
+            <div class="text-base font-bold text-indigo-600 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inventoryValuation, 2) }}</div>
             <div class="text-[10px] text-slate-400 mt-0.5">Asset Cost</div>
         </div>
     </div>
@@ -162,7 +162,7 @@
         <!-- Sales Trend Line Chart (2 Columns) -->
         <div class="lg:col-span-2 bg-white rounded border border-slate-200 p-3 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">7-Day Sales Performance (₹)</h3>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">7-Day Sales Performance ({{ \App\Support\CountryProfile::currencySymbol() }})</h3>
                 <span class="text-[10px] text-slate-400">Database actuals</span>
             </div>
             <div class="h-56">
@@ -228,7 +228,7 @@
                                     </span>
                                 </td>
                                 <td class="font-bold text-slate-900">
-                                    ₹{{ number_format($s->grand_total, 2) }}
+                                    {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->grand_total, 2) }}
                                 </td>
                                 <td class="text-right space-x-1">
                                     <a href="{{ route('sales.thermal', $s->id) }}" target="_blank" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px]" title="Thermal Receipt">Receipt</a>
@@ -296,7 +296,7 @@
                 data: {
                     labels: @json($dailySales['labels'] ?? []),
                     datasets: [{
-                        label: 'Daily Sales (₹)',
+                        label: 'Daily Sales ({{ \App\Support\CountryProfile::currencySymbol() }})',
                         data: @json($dailySales['data'] ?? []),
                         borderColor: '#4f46e5',
                         backgroundColor: 'rgba(79, 70, 229, 0.08)',
@@ -315,7 +315,7 @@
                             beginAtZero: true,
                             ticks: {
                                 font: { size: 10 },
-                                callback: val => '₹' + Number(val).toLocaleString('en-IN')
+                                callback: val => @json(\App\Support\CountryProfile::currencySymbol()) + Number(val).toLocaleString(@json(str_replace('_', '-', \App\Support\CountryProfile::currencyLocale())))
                             }
                         },
                         x: { ticks: { font: { size: 10 } } }

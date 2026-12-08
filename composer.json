@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "thrumble/mobile-shop",
+    "name": "mobile-retail-suite/mobile-shop",
     "type": "project",
-    "description": "thrumble.mobile-shop — Multi-tenant Mobile Shop Management & Repair Center ERP.",
-    "keywords": ["thrumble.mobile-shop", "mobile-shop", "erp", "pos", "laravel"],
+    "description": "Mobile Retail Suite — Multi-tenant Mobile Shop Management & Repair Center ERP.",
+    "keywords": ["mobile-retail-suite", "mobile-shop", "erp", "pos", "laravel"],
     "license": "MIT",
     "require": {
         "php": "^8.3",

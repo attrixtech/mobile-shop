@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Customer CRM - thrumble.mobile-shop')
+@section('title', 'Customer CRM - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3">
@@ -18,7 +18,7 @@
     <!-- Search Form -->
     <div class="bg-white p-2.5 rounded border border-slate-200 shadow-sm text-xs">
         <form action="{{ route('customers.index') }}" method="GET" class="flex items-center gap-2">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search customer name, phone, email, or GSTIN..." class="flex-1 px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs focus:bg-white focus:outline-none focus:border-indigo-500">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search customer name, phone, email, or {{ \App\Support\CountryProfile::taxIdLabel() }}..." class="flex-1 px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs focus:bg-white focus:outline-none focus:border-indigo-500">
             <button type="submit" class="px-3 py-1.5 rounded bg-indigo-600 text-white font-medium hover:bg-indigo-500 text-xs">Filter</button>
             <a href="{{ route('customers.index') }}" class="px-2.5 py-1.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs">Reset</a>
         </form>
@@ -47,7 +47,7 @@
                                     {{ $c->name }}
                                 </a>
                                 @if($c->gstin)
-                                    <div class="text-[10px] text-slate-400 font-mono">GSTIN: {{ $c->gstin }}</div>
+                                    <div class="text-[10px] text-slate-400 font-mono">{{ \App\Support\CountryProfile::taxIdLabel() }}: {{ $c->gstin }}</div>
                                 @endif
                             </td>
                             <td class="font-mono text-slate-700">{{ $c->phone }}</td>
@@ -65,7 +65,7 @@
                             </td>
                             <td>
                                 <span class="font-bold {{ $c->current_balance > 0 ? 'text-rose-600' : 'text-slate-700' }}">
-                                    ₹{{ number_format($c->current_balance, 2) }}
+                                    {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($c->current_balance, 2) }}
                                 </span>
                             </td>
                             <td class="text-right whitespace-nowrap">

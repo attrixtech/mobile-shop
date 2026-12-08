@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Repair Job {$job->job_number} - thrumble.mobile-shop")
+@section(\'title\', "Repair Job {$job->job_number} - " . config(\'branding.name\'))
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-4">
@@ -51,11 +51,11 @@
 
         <div class="bg-white p-3 rounded border border-slate-200 shadow-sm space-y-1">
             <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Billing & Advance</h3>
-            <div>Estimated Cost: <strong class="text-slate-900">₹{{ number_format($job->estimated_cost, 2) }}</strong></div>
-            <div>Final Bill: <strong class="text-indigo-600 text-sm">₹{{ number_format($job->final_cost, 2) }}</strong></div>
-            <div>Advance Received: <strong class="text-emerald-600">₹{{ number_format($job->advance_paid, 2) }}</strong></div>
+            <div>Estimated Cost: <strong class="text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($job->estimated_cost, 2) }}</strong></div>
+            <div>Final Bill: <strong class="text-indigo-600 text-sm">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($job->final_cost, 2) }}</strong></div>
+            <div>Advance Received: <strong class="text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($job->advance_paid, 2) }}</strong></div>
             @php $pendingBalance = max(0, $job->final_cost - $job->advance_paid); @endphp
-            <div>Balance Due: <strong class="text-rose-600 font-bold">₹{{ number_format($pendingBalance, 2) }}</strong></div>
+            <div>Balance Due: <strong class="text-rose-600 font-bold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pendingBalance, 2) }}</strong></div>
         </div>
     </div>
 
@@ -110,7 +110,7 @@
     <div class="bg-white rounded border border-slate-200 shadow-sm overflow-hidden text-xs">
         <div class="p-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
             <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Spare Parts & Labor Charges</h3>
-            <span class="text-slate-500 font-medium">Final Cost: ₹{{ number_format($job->final_cost, 2) }}</span>
+            <span class="text-slate-500 font-medium">Final Cost: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($job->final_cost, 2) }}</span>
         </div>
 
         <table class="w-full text-left compact-table">
@@ -120,7 +120,7 @@
                     <th>Description</th>
                     <th>Qty</th>
                     <th>Rate</th>
-                    <th class="text-right">Total (₹)</th>
+                    <th class="text-right">Total ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                     <th class="text-right w-20">Action</th>
                 </tr>
             </thead>
@@ -135,8 +135,8 @@
                         </td>
                         <td class="font-bold text-slate-900">{{ $item->description }}</td>
                         <td>{{ $item->quantity }}</td>
-                        <td>₹{{ number_format($item->unit_price, 2) }}</td>
-                        <td class="text-right font-bold text-slate-900">₹{{ number_format($item->total_amount, 2) }}</td>
+                        <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->unit_price, 2) }}</td>
+                        <td class="text-right font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->total_amount, 2) }}</td>
                         <td class="text-right">
                             <form action="{{ route('repairs.remove-item', ['id' => $job->id, 'itemId' => $item->id]) }}" method="POST" onsubmit="return confirm('Remove \'{{ addslashes($item->description) }}\' from this repair job sheet?');" class="inline">
                                 @csrf
@@ -173,7 +173,7 @@
                     <input type="text" name="description" required placeholder="e.g. Display Assembly, IC reballing" class="w-full px-2 py-1 rounded bg-white border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block text-[10px] text-slate-500 mb-0.5">Charge (₹) *</label>
+                    <label class="block text-[10px] text-slate-500 mb-0.5">Charge ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="unit_price" required placeholder="0.00" class="w-full px-2 py-1 rounded bg-white border border-slate-300 text-xs">
                     <input type="hidden" name="quantity" value="1">
                 </div>

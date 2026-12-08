@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $product->name }} - {{ $company->name ?? 'thrumble.mobile-shop' }}</title>
+    <title>{{ $product->name }} - {{ $company->name ?? config('branding.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,21 +16,29 @@
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
 
     @php
-        $cleanPhone = preg_replace('/[^0-9]/', '', $company->phone ?? '9820154321');
-        $fullPhone = str_starts_with($cleanPhone, '91') ? $cleanPhone : '91'.$cleanPhone;
+        $currencySymbol = \App\Support\CountryProfile::currencySymbol();
+        $taxLabel = \App\Support\CountryProfile::taxLabel();
+        $phoneCodeDigits = preg_replace('/[^0-9]/', '', \App\Support\CountryProfile::phoneCode());
+        $cleanPhone = preg_replace('/[^0-9]/', '', $company->phone ?? \App\Support\CountryProfile::phone());
+        $fullPhone = str_starts_with($cleanPhone, $phoneCodeDigits) ? $cleanPhone : $phoneCodeDigits.$cleanPhone;
         $approxMrp = $product->selling_price * 1.15;
         $savings = $approxMrp - $product->selling_price;
+        $storeName = $company->name ?? config('branding.name');
     @endphp
 
     <!-- Public Header -->
     <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
             <a href="{{ route('shop.index') }}" class="flex items-center gap-3 group shrink-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-500 text-white flex items-center justify-center font-black text-xl shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform shrink-0">
-                    T
-                </div>
+                @if(config('branding.logo'))
+                    <img src="{{ asset(config('branding.logo')) }}" alt="{{ $storeName }}" class="w-10 h-10 rounded-xl object-contain shrink-0">
+                @else
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-500 text-white flex items-center justify-center font-black text-xl shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform shrink-0">
+                        {{ strtoupper(substr($storeName, 0, 1)) }}
+                    </div>
+                @endif
                 <div>
-                    <h1 class="font-display font-extrabold text-slate-900 text-base leading-tight whitespace-nowrap">{{ $company->name ?? 'thrumble.mobile-shop' }}</h1>
+                    <h1 class="font-display font-extrabold text-slate-900 text-base leading-tight whitespace-nowrap">{{ $storeName }}</h1>
                     <p class="text-[11px] text-indigo-600 font-semibold flex items-center gap-1 whitespace-nowrap">
                         &larr; Back to Shop Catalog
                     </p>
@@ -83,7 +91,7 @@
                             {{ $product->name }}
                         </h1>
                         <p class="text-xs text-slate-500 mt-1">
-                            SKU: <span class="font-mono text-slate-700 font-semibold">{{ $product->sku }}</span> &bull; HSN: {{ $product->hsn_code ?? '85171300' }} &bull; GST {{ $product->gst_rate }}% Tax Invoice
+                            SKU: <span class="font-mono text-slate-700 font-semibold">{{ $product->sku }}</span> &bull; HSN: {{ $product->hsn_code ?? '85171300' }} &bull; {{ $taxLabel }} {{ $product->gst_rate }}% Tax Invoice
                         </p>
                     </div>
 
@@ -92,12 +100,12 @@
                         <div>
                             <span class="text-[11px] text-slate-400 block uppercase font-bold tracking-wider">Store Price</span>
                             <div class="text-3xl font-black font-display text-slate-900">
-                                ₹{{ number_format($product->selling_price, 2) }}
+                                {{ $currencySymbol }}{{ number_format($product->selling_price, 2) }}
                             </div>
                         </div>
                         <div class="text-right">
-                            <span class="text-xs text-slate-400 line-through">MRP ₹{{ number_format($approxMrp, 0) }}</span>
-                            <div class="text-xs font-bold text-emerald-600 bg-emerald-100/70 px-2 py-0.5 rounded-md">Save ₹{{ number_format($savings, 0) }}</div>
+                            <span class="text-xs text-slate-400 line-through">MRP {{ $currencySymbol }}{{ number_format($approxMrp, 0) }}</span>
+                            <div class="text-xs font-bold text-emerald-600 bg-emerald-100/70 px-2 py-0.5 rounded-md">Save {{ $currencySymbol }}{{ number_format($savings, 0) }}</div>
                         </div>
                     </div>
 
@@ -109,7 +117,7 @@
                                 @foreach($product->variants as $variant)
                                     <div class="p-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-500 transition-colors cursor-pointer">
                                         <div class="text-xs font-bold text-slate-900">{{ $variant->name }}</div>
-                                        <div class="text-[11px] text-slate-500 font-mono mt-0.5">₹{{ number_format($variant->selling_price, 2) }}</div>
+                                        <div class="text-[11px] text-slate-500 font-mono mt-0.5">{{ $currencySymbol }}{{ number_format($variant->selling_price, 2) }}</div>
                                     </div>
                                 @endforeach
                             </div>
@@ -120,7 +128,7 @@
                     <div class="space-y-2 pt-2 border-t border-slate-100">
                         <label class="text-xs font-bold text-slate-800 uppercase tracking-wider block">Product Overview</label>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            {{ $product->description ?: 'Factory sealed retail pack with official brand warranty. Eligible for instant trade-in bonus and zero-interest EMI schemes at our Andheri and Bandra branches.' }}
+                            {{ $product->description ?: 'Factory sealed retail pack with official brand warranty. Eligible for instant trade-in bonus and zero-interest EMI schemes at our retail branches.' }}
                         </p>
                     </div>
 
@@ -141,15 +149,31 @@
 
     <!-- Footer -->
     <footer class="bg-slate-950 text-slate-400 py-8 text-center text-xs mt-12 border-t border-slate-900 space-y-1.5">
-        <p>&copy; {{ date('Y') }} {{ $company->name ?? 'thrumble.mobile-shop' }}. All rights reserved.</p>
-        <p class="text-[11px] text-slate-500">Store Locations: Andheri West Mega Store &amp; Bandra Retail Hub &bull; Mumbai</p>
-        <p class="text-[11px] text-slate-500">
-            Powered by <span class="text-slate-300 font-semibold">thrumble.mobile-shop</span>
-            &bull;
-            Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 transition">Attrix Technologies</a>
-            &bull;
-            Marketed by <a href="https://www.infusionn.in" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 transition">Infusionn Pvt. Ltd.</a>
-        </p>
+        <p>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . $storeName . '. All rights reserved.') }}</p>
+        <p class="text-[11px] text-slate-500">{{ $company->address ? ($company->address . ', ' . $company->city) : \App\Support\CountryProfile::fullAddress() }}</p>
+        @if(config('branding.powered_by') || (config('branding.footer.show_credits') && (config('branding.footer.credit_text') || config('branding.footer.secondary_credit_text'))))
+            <p class="text-[11px] text-slate-500">
+                @if(config('branding.powered_by'))
+                    <span class="text-slate-300 font-semibold">{{ config('branding.powered_by') }}</span>
+                @endif
+                @if(config('branding.footer.show_credits') && config('branding.footer.credit_text'))
+                    @if(config('branding.powered_by')) &bull; @endif
+                    @if(config('branding.footer.credit_url'))
+                        <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 transition">{{ config('branding.footer.credit_text') }}</a>
+                    @else
+                        <span class="text-slate-300">{{ config('branding.footer.credit_text') }}</span>
+                    @endif
+                @endif
+                @if(config('branding.footer.show_credits') && config('branding.footer.secondary_credit_text'))
+                    &bull;
+                    @if(config('branding.footer.secondary_credit_url'))
+                        <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 transition">{{ config('branding.footer.secondary_credit_text') }}</a>
+                    @else
+                        <span class="text-slate-300">{{ config('branding.footer.secondary_credit_text') }}</span>
+                    @endif
+                @endif
+            </p>
+        @endif
     </footer>
 
 </body>

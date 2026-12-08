@@ -85,11 +85,18 @@ class DatabaseSeeder extends Seeder
             'is_active' => true,
         ]);
 
+        $brandName = \App\Support\CountryProfile::brandName();
+        $brandDomain = \App\Support\CountryProfile::brandDomain();
+        $seedCountry = \App\Support\CountryProfile::seedCode();
+        $currencySymbol = \App\Support\CountryProfile::currencySymbol($seedCountry);
+        $loc1 = \App\Support\CountryProfile::sampleLocation(0, $seedCountry);
+        $loc2 = \App\Support\CountryProfile::sampleLocation(1, $seedCountry);
+
         // 2. Platform Super Admin (No tenant, platform level)
         User::create([
             'name' => 'Platform Super Admin',
-            'email' => 'superadmin@thrumble.com',
-            'phone' => '+91 98200 12345',
+            'email' => \App\Support\CountryProfile::demoEmail('superadmin'),
+            'phone' => \App\Support\CountryProfile::phone($seedCountry),
             'role' => 'super_admin',
             'is_active' => true,
             'password' => Hash::make('password123'),
@@ -97,9 +104,9 @@ class DatabaseSeeder extends Seeder
 
         // 3. Demo Tenant
         $tenant = Tenant::create([
-            'name' => 'thrumble.mobile-shop Flagship Care & Retail',
-            'slug' => 'thrumble-flagship',
-            'domain' => 'flagship.thrumble.test',
+            'name' => $brandName . ' Flagship Care & Retail',
+            'slug' => 'flagship-store',
+            'domain' => 'flagship.' . $brandDomain,
             'plan_id' => $planBiz->id,
             'status' => 'active',
             'trial_ends_at' => null,
@@ -109,34 +116,34 @@ class DatabaseSeeder extends Seeder
         // Company
         $company = Company::withoutGlobalScope('tenant')->create([
             'tenant_id' => $tenant->id,
-            'name' => 'thrumble.mobile-shop',
-            'legal_name' => 'thrumble.mobile-shop Retail India Pvt Ltd',
-            'gstin' => '27AABCU9603R1ZM',
-            'pan' => 'AABCU9603R',
-            'email' => 'contact@thrumble.com',
-            'phone' => '+91 98201 54321',
-            'address' => 'Shop 12-14, Ground Floor, Crystal Plaza, New Link Road',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'state_code' => '27',
-            'pincode' => '400053',
-            'invoice_prefix' => 'THM',
-            'currency' => 'INR',
+            'name' => $brandName,
+            'legal_name' => $brandName . ' Retail Operations',
+            'gstin' => \App\Support\CountryProfile::taxId($seedCountry),
+            'pan' => null,
+            'email' => \App\Support\CountryProfile::brandEmail('info'),
+            'phone' => \App\Support\CountryProfile::phone($seedCountry),
+            'address' => \App\Support\CountryProfile::street($seedCountry),
+            'city' => \App\Support\CountryProfile::city($seedCountry),
+            'state' => \App\Support\CountryProfile::state($seedCountry),
+            'state_code' => $seedCountry === 'IN' ? '27' : $seedCountry,
+            'pincode' => \App\Support\CountryProfile::postalCode($seedCountry),
+            'invoice_prefix' => 'INV',
+            'currency' => \App\Support\CountryProfile::currencyCode($seedCountry),
         ]);
 
         // Branches
         $branch1 = Branch::withoutGlobalScope('tenant')->create([
             'tenant_id' => $tenant->id,
             'company_id' => $company->id,
-            'name' => 'Andheri West Mega Store',
+            'name' => $loc1['city'] . ' Flagship Store',
             'code' => 'B001',
-            'phone' => '+91 98201 54321',
-            'email' => 'andheri@thrumble.com',
-            'address' => 'Shop 12-14, Crystal Plaza, Andheri West',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'state_code' => '27',
-            'pincode' => '400053',
+            'phone' => \App\Support\CountryProfile::samplePhone(0, $seedCountry),
+            'email' => 'branch1@' . $brandDomain,
+            'address' => $loc1['street'],
+            'city' => $loc1['city'],
+            'state' => $loc1['state'],
+            'state_code' => $seedCountry === 'IN' ? '27' : $seedCountry,
+            'pincode' => $loc1['postal_code'],
             'is_main' => true,
             'is_active' => true,
         ]);
@@ -144,15 +151,15 @@ class DatabaseSeeder extends Seeder
         $branch2 = Branch::withoutGlobalScope('tenant')->create([
             'tenant_id' => $tenant->id,
             'company_id' => $company->id,
-            'name' => 'Bandra Retail Hub',
+            'name' => $loc2['city'] . ' Retail Hub',
             'code' => 'B002',
-            'phone' => '+91 98201 98765',
-            'email' => 'bandra@thrumble.com',
-            'address' => '45 Hill Road, Near Bandra Station',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'state_code' => '27',
-            'pincode' => '400050',
+            'phone' => \App\Support\CountryProfile::samplePhone(1, $seedCountry),
+            'email' => 'branch2@' . $brandDomain,
+            'address' => $loc2['street'],
+            'city' => $loc2['city'],
+            'state' => $loc2['state'],
+            'state_code' => $seedCountry === 'IN' ? '27' : $seedCountry,
+            'pincode' => $loc2['postal_code'],
             'is_main' => false,
             'is_active' => true,
         ]);
@@ -161,9 +168,9 @@ class DatabaseSeeder extends Seeder
         $owner = User::create([
             'tenant_id' => $tenant->id,
             'branch_id' => $branch1->id,
-            'name' => 'Rajesh Sharma (Owner)',
-            'email' => 'owner@thrumble.com',
-            'phone' => '+91 98200 55501',
+            'name' => \App\Support\CountryProfile::samplePerson(0, $seedCountry) . ' (Owner)',
+            'email' => \App\Support\CountryProfile::demoEmail('owner'),
+            'phone' => \App\Support\CountryProfile::samplePhone(2, $seedCountry),
             'role' => 'business_owner',
             'is_active' => true,
             'password' => Hash::make('password123'),
@@ -172,9 +179,9 @@ class DatabaseSeeder extends Seeder
         $manager = User::create([
             'tenant_id' => $tenant->id,
             'branch_id' => $branch1->id,
-            'name' => 'Vikram Malhotra (Store Manager)',
-            'email' => 'manager@thrumble.com',
-            'phone' => '+91 98200 55502',
+            'name' => \App\Support\CountryProfile::samplePerson(1, $seedCountry) . ' (Store Manager)',
+            'email' => \App\Support\CountryProfile::demoEmail('manager'),
+            'phone' => \App\Support\CountryProfile::samplePhone(3, $seedCountry),
             'role' => 'store_manager',
             'is_active' => true,
             'password' => Hash::make('password123'),
@@ -183,9 +190,9 @@ class DatabaseSeeder extends Seeder
         $sales = User::create([
             'tenant_id' => $tenant->id,
             'branch_id' => $branch1->id,
-            'name' => 'Sneha Kulkarni (Sales / Cashier)',
-            'email' => 'sales@thrumble.com',
-            'phone' => '+91 98200 55503',
+            'name' => \App\Support\CountryProfile::samplePerson(2, $seedCountry) . ' (Sales / Cashier)',
+            'email' => \App\Support\CountryProfile::demoEmail('sales'),
+            'phone' => \App\Support\CountryProfile::samplePhone(4, $seedCountry),
             'role' => 'sales_executive',
             'is_active' => true,
             'password' => Hash::make('password123'),
@@ -194,9 +201,9 @@ class DatabaseSeeder extends Seeder
         $technician = User::create([
             'tenant_id' => $tenant->id,
             'branch_id' => $branch1->id,
-            'name' => 'Mohd Imran (Lead Technician)',
-            'email' => 'tech@thrumble.com',
-            'phone' => '+91 98200 55504',
+            'name' => \App\Support\CountryProfile::samplePerson(3, $seedCountry) . ' (Lead Technician)',
+            'email' => \App\Support\CountryProfile::demoEmail('tech'),
+            'phone' => \App\Support\CountryProfile::samplePhone(5, $seedCountry),
             'role' => 'repair_technician',
             'is_active' => true,
             'password' => Hash::make('password123'),
@@ -474,19 +481,22 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // 6. Suppliers
+        $supLoc1 = \App\Support\CountryProfile::sampleLocation(2, $seedCountry);
+        $supLoc2 = \App\Support\CountryProfile::sampleLocation(3, $seedCountry);
+
         $supIngram = Supplier::withoutGlobalScope('tenant')->create([
             'tenant_id' => $tenant->id,
-            'name' => 'Ingram Micro India Pvt Ltd',
-            'business_name' => 'Ingram Micro Distributing',
-            'gstin' => '27AAACI1580E1ZT',
-            'contact_person' => 'Sunil Deshmukh',
-            'phone' => '+91 22 6678 9000',
-            'email' => 'orders@ingrammicro.co.in',
-            'address' => 'Godrej Coliseum, Somaiya Hospital Road, Sion East',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'state_code' => '27',
-            'pincode' => '400022',
+            'name' => \App\Support\CountryProfile::sampleCompany(0, $seedCountry),
+            'business_name' => \App\Support\CountryProfile::sampleCompany(0, $seedCountry),
+            'gstin' => \App\Support\CountryProfile::sampleTaxId(0, $seedCountry),
+            'contact_person' => \App\Support\CountryProfile::samplePerson(4, $seedCountry),
+            'phone' => \App\Support\CountryProfile::samplePhone(6, $seedCountry),
+            'email' => 'orders@supplier1.' . $brandDomain,
+            'address' => $supLoc1['street'],
+            'city' => $supLoc1['city'],
+            'state' => $supLoc1['state'],
+            'state_code' => $seedCountry === 'IN' ? '27' : $seedCountry,
+            'pincode' => $supLoc1['postal_code'],
             'opening_balance' => 0,
             'current_balance' => 0,
             'is_active' => true,
@@ -494,34 +504,38 @@ class DatabaseSeeder extends Seeder
 
         $supRedington = Supplier::withoutGlobalScope('tenant')->create([
             'tenant_id' => $tenant->id,
-            'name' => 'Redington India Limited',
-            'business_name' => 'Redington Distribution Hub',
-            'gstin' => '27AAACR4063F1ZB',
-            'contact_person' => 'Kavita Menon',
-            'phone' => '+91 22 4001 8000',
-            'email' => 'sales.west@redington.co.in',
-            'address' => 'Redington Centre, Guindy / Andheri Branch',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'state_code' => '27',
-            'pincode' => '400093',
+            'name' => \App\Support\CountryProfile::sampleCompany(1, $seedCountry),
+            'business_name' => \App\Support\CountryProfile::sampleCompany(1, $seedCountry),
+            'gstin' => \App\Support\CountryProfile::sampleTaxId(1, $seedCountry),
+            'contact_person' => \App\Support\CountryProfile::samplePerson(5, $seedCountry),
+            'phone' => \App\Support\CountryProfile::samplePhone(7, $seedCountry),
+            'email' => 'orders@supplier2.' . $brandDomain,
+            'address' => $supLoc2['street'],
+            'city' => $supLoc2['city'],
+            'state' => $supLoc2['state'],
+            'state_code' => $seedCountry === 'IN' ? '27' : $seedCountry,
+            'pincode' => $supLoc2['postal_code'],
             'opening_balance' => 0,
             'current_balance' => 0,
             'is_active' => true,
         ]);
 
         // 7. Customers
+        $custLoc1 = \App\Support\CountryProfile::sampleLocation(4, $seedCountry);
+        $custLoc2 = \App\Support\CountryProfile::sampleLocation(5, $seedCountry);
+        $custLoc3 = \App\Support\CountryProfile::sampleLocation(6, $seedCountry);
+
         $custRahul = Customer::withoutGlobalScope('tenant')->create([
             'tenant_id' => $tenant->id,
-            'name' => 'Rahul Sharma',
-            'phone' => '9820011223',
-            'email' => 'rahul.sharma@example.com',
+            'name' => \App\Support\CountryProfile::samplePerson(6, $seedCountry),
+            'phone' => \App\Support\CountryProfile::samplePhone(0, $seedCountry),
+            'email' => 'customer1@' . $brandDomain,
             'gstin' => null,
-            'address' => 'Flat 402, Sea Green Apts, Juhu Tara Road',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'state_code' => '27',
-            'pincode' => '400049',
+            'address' => $custLoc1['street'],
+            'city' => $custLoc1['city'],
+            'state' => $custLoc1['state'],
+            'state_code' => $seedCountry === 'IN' ? '27' : $seedCountry,
+            'pincode' => $custLoc1['postal_code'],
             'customer_type' => 'retail',
             'loyalty_points' => 150,
             'credit_limit' => 20000.00,
@@ -529,15 +543,15 @@ class DatabaseSeeder extends Seeder
 
         $custPriya = Customer::withoutGlobalScope('tenant')->create([
             'tenant_id' => $tenant->id,
-            'name' => 'Priya Patel',
-            'phone' => '9820044556',
-            'email' => 'priya.patel@example.com',
+            'name' => \App\Support\CountryProfile::samplePerson(7, $seedCountry),
+            'phone' => \App\Support\CountryProfile::samplePhone(1, $seedCountry),
+            'email' => 'customer2@' . $brandDomain,
             'gstin' => null,
-            'address' => '102 Sunrise Heights, Lokhandwala',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'state_code' => '27',
-            'pincode' => '400053',
+            'address' => $custLoc2['street'],
+            'city' => $custLoc2['city'],
+            'state' => $custLoc2['state'],
+            'state_code' => $seedCountry === 'IN' ? '27' : $seedCountry,
+            'pincode' => $custLoc2['postal_code'],
             'customer_type' => 'retail',
             'loyalty_points' => 25,
             'credit_limit' => 10000.00,
@@ -545,15 +559,15 @@ class DatabaseSeeder extends Seeder
 
         $custApex = Customer::withoutGlobalScope('tenant')->create([
             'tenant_id' => $tenant->id,
-            'name' => 'Apex Tech Solutions LLP',
-            'phone' => '9820077889',
-            'email' => 'procurement@apextech.com',
-            'gstin' => '27AAFFA1234F1Z5',
-            'address' => 'Unit 705, Nesco IT Park, Goregaon East',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'state_code' => '27',
-            'pincode' => '400063',
+            'name' => \App\Support\CountryProfile::sampleCompany(2, $seedCountry),
+            'phone' => \App\Support\CountryProfile::samplePhone(2, $seedCountry),
+            'email' => 'procurement@' . $brandDomain,
+            'gstin' => \App\Support\CountryProfile::sampleTaxId(2, $seedCountry),
+            'address' => $custLoc3['street'],
+            'city' => $custLoc3['city'],
+            'state' => $custLoc3['state'],
+            'state_code' => $seedCountry === 'IN' ? '27' : $seedCountry,
+            'pincode' => $custLoc3['postal_code'],
             'customer_type' => 'corporate',
             'loyalty_points' => 500,
             'credit_limit' => 150000.00,
@@ -754,12 +768,12 @@ class DatabaseSeeder extends Seeder
             'payments' => [
                 [
                     'payment_method' => 'card',
-                    'amount' => 57518.82, // Total after ₹18,000 exchange allowance
-                    'reference_no' => 'HDFC-POS-7741',
+                    'amount' => 57518.82, // Total after exchange allowance
+                    'reference_no' => 'POS-CARD-7741',
                 ],
             ],
             'user_id' => $sales->id,
-            'notes' => 'Exchange sale completed with ₹18,000 buyback voucher applied',
+            'notes' => 'Exchange sale completed with ' . $currencySymbol . '18,000 buyback voucher applied',
         ]);
 
         // 10. Repair Center Sample Job
@@ -805,13 +819,13 @@ class DatabaseSeeder extends Seeder
 
         $repairJob1->histories()->create([
             'status' => 'received',
-            'notes' => 'Device received at reception with ₹1,000 advance cash',
+            'notes' => 'Device received at reception with ' . $currencySymbol . '1,000 advance cash',
             'changed_by' => $sales->id,
         ]);
 
         $repairJob1->histories()->create([
             'status' => 'under_repair',
-            'notes' => 'Technician Imran started screen replacement',
+            'notes' => 'Technician started screen replacement',
             'changed_by' => $technician->id,
         ]);
 
@@ -832,9 +846,9 @@ class DatabaseSeeder extends Seeder
             'category_id' => $expCatUtil->id,
             'amount' => 4500.00,
             'expense_date' => now()->subDays(2)->toDateString(),
-            'vendor_name' => 'Adani Electricity Mumbai Ltd',
+            'vendor_name' => \App\Support\CountryProfile::sampleCompany(3, $seedCountry),
             'payment_method' => 'bank_transfer',
-            'reference_no' => 'BILL-ADANI-4491',
+            'reference_no' => 'BILL-UTIL-4491',
             'notes' => 'Commercial power bill for showroom and repair desk',
             'user_id' => $manager->id,
             'status' => 'approved',
@@ -852,7 +866,7 @@ class DatabaseSeeder extends Seeder
             'system_expected_cash' => 5000.00,
             'discrepancy' => 0.00,
             'status' => 'open',
-            'notes' => 'Morning shift register opened with float ₹5,000',
+            'notes' => 'Morning shift register opened with float ' . $currencySymbol . '5,000',
         ]);
 
         $this->call(MoreProductsAndRepairsSeeder::class);

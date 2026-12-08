@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Suppliers - thrumble.mobile-shop')
+@section('title', 'Suppliers - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3">
     <div class="flex items-center justify-between pb-2 border-b border-slate-200">
         <div>
             <h1 class="text-base font-bold text-slate-900 tracking-tight">Suppliers & Mobile Phone Distributors</h1>
-            <p class="text-xs text-slate-500">Manage distributors, GSTIN credentials, purchase balances, and dues</p>
+            <p class="text-xs text-slate-500">Manage distributors, {{ \App\Support\CountryProfile::taxIdLabel() }} credentials, purchase balances, and dues</p>
         </div>
         <a href="{{ route('suppliers.create') }}" class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
@@ -24,7 +24,7 @@
                         <th>Supplier / Business Name</th>
                         <th>Contact Person</th>
                         <th>Phone</th>
-                        <th>GSTIN</th>
+                        <th>{{ \App\Support\CountryProfile::taxIdLabel() }}</th>
                         <th>Location</th>
                         <th>Current Payable</th>
                         <th class="text-right">Actions</th>
@@ -47,7 +47,7 @@
                             <td>{{ $sup->city }}, {{ $sup->state }}</td>
                             <td>
                                 <span class="font-bold {{ $sup->current_balance > 0 ? 'text-rose-600' : 'text-slate-700' }}">
-                                    ₹{{ number_format($sup->current_balance, 2) }}
+                                    {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sup->current_balance, 2) }}
                                 </span>
                             </td>
                             <td class="text-right space-x-1 whitespace-nowrap">

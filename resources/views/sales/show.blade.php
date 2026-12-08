@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Invoice {$sale->invoice_number} - thrumble.mobile-shop")
+@section(\'title\', "Invoice {$sale->invoice_number} - " . config(\'branding.name\'))
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-4">
@@ -37,8 +37,8 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
         <div class="bg-white p-3 rounded border border-slate-200 shadow-sm space-y-1">
             <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Billed By (Seller)</h3>
-            <div class="font-semibold text-slate-900">{{ $company->name ?? 'thrumble.mobile-shop' }}</div>
-            <div class="text-slate-500">GSTIN: <span class="font-mono text-slate-800 font-medium">{{ $company->gstin ?? 'N/A' }}</span></div>
+            <div class="font-semibold text-slate-900">{{ $company->name ?? config('branding.name') }}</div>
+            <div class="text-slate-500">{{ \App\Support\CountryProfile::taxIdLabel() }}: <span class="font-mono text-slate-800 font-medium">{{ $company->gstin ?? 'N/A' }}</span></div>
             <div class="text-slate-500">{{ $sale->branch?->address }}</div>
             <div class="text-slate-500">{{ $sale->branch?->city }}, {{ $sale->branch?->state }} - {{ $sale->branch?->pincode }}</div>
             <div class="text-slate-500">Phone: {{ $sale->branch?->phone }}</div>
@@ -49,7 +49,7 @@
             <div class="font-semibold text-slate-900">{{ $sale->customer?->name ?: 'Walk-in Customer' }}</div>
             <div class="text-slate-500">Mobile: {{ $sale->customer?->phone ?: 'Not provided' }}</div>
             @if($sale->customer?->gstin)
-                <div class="text-slate-500">Customer GSTIN: <span class="font-mono text-slate-800 font-medium">{{ $sale->customer->gstin }}</span></div>
+                <div class="text-slate-500">Customer {{ \App\Support\CountryProfile::taxIdLabel() }}: <span class="font-mono text-slate-800 font-medium">{{ $sale->customer->gstin }}</span></div>
             @endif
             <div class="text-slate-500">{{ $sale->customer?->address ?: 'Over-the-counter POS sale' }}</div>
             <div class="text-slate-500">{{ $sale->customer?->city }} {{ $sale->customer?->state }}</div>
@@ -71,7 +71,7 @@
                     <th>Unit Rate</th>
                     <th>Taxable</th>
                     <th>GST %</th>
-                    <th class="text-right">Total (₹)</th>
+                    <th class="text-right">Total ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -96,10 +96,10 @@
                         </td>
                         <td class="font-mono text-slate-500">{{ $item->product?->hsn_code ?? '85171300' }}</td>
                         <td class="font-medium">{{ $item->quantity }}</td>
-                        <td>₹{{ number_format($item->unit_price, 2) }}</td>
-                        <td>₹{{ number_format(($item->quantity * $item->unit_price) - $item->discount_amount, 2) }}</td>
+                        <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->unit_price, 2) }}</td>
+                        <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format(($item->quantity * $item->unit_price) - $item->discount_amount, 2) }}</td>
                         <td>{{ $item->tax_rate }}%</td>
-                        <td class="text-right font-bold text-slate-900">₹{{ number_format($item->total_amount, 2) }}</td>
+                        <td class="text-right font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->total_amount, 2) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -110,44 +110,44 @@
             <div class="w-72 space-y-1.5 text-xs">
                 <div class="flex justify-between text-slate-600">
                     <span>Taxable Value:</span>
-                    <span>₹{{ number_format($sale->subtotal - $sale->discount_amount, 2) }}</span>
+                    <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->subtotal - $sale->discount_amount, 2) }}</span>
                 </div>
                 @if($sale->cgst > 0)
                     <div class="flex justify-between text-slate-600">
                         <span>CGST:</span>
-                        <span>₹{{ number_format($sale->cgst, 2) }}</span>
+                        <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->cgst, 2) }}</span>
                     </div>
                 @endif
                 @if($sale->sgst > 0)
                     <div class="flex justify-between text-slate-600">
                         <span>SGST:</span>
-                        <span>₹{{ number_format($sale->sgst, 2) }}</span>
+                        <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->sgst, 2) }}</span>
                     </div>
                 @endif
                 @if($sale->igst > 0)
                     <div class="flex justify-between text-slate-600">
                         <span>IGST:</span>
-                        <span>₹{{ number_format($sale->igst, 2) }}</span>
+                        <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->igst, 2) }}</span>
                     </div>
                 @endif
                 @if($sale->exchange_allowance > 0)
                     <div class="flex justify-between text-emerald-600 font-semibold">
                         <span>Trade-In Exchange Voucher:</span>
-                        <span>-₹{{ number_format($sale->exchange_allowance, 2) }}</span>
+                        <span>-{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->exchange_allowance, 2) }}</span>
                     </div>
                 @endif
                 <div class="flex justify-between font-bold text-sm text-slate-900 pt-1.5 border-t border-slate-300">
                     <span>Grand Total:</span>
-                    <span class="text-indigo-600 text-base">₹{{ number_format($sale->grand_total, 2) }}</span>
+                    <span class="text-indigo-600 text-base">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->grand_total, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-slate-600">
                     <span>Amount Paid:</span>
-                    <span>₹{{ number_format($sale->paid_amount, 2) }}</span>
+                    <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->paid_amount, 2) }}</span>
                 </div>
                 @if($sale->due_amount > 0)
                     <div class="flex justify-between text-rose-600 font-bold">
                         <span>Balance Due:</span>
-                        <span>₹{{ number_format($sale->due_amount, 2) }}</span>
+                        <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->due_amount, 2) }}</span>
                     </div>
                 @endif
             </div>
@@ -166,7 +166,7 @@
                             <span class="text-slate-500 text-[11px] ml-1.5">(Ref: {{ $pay->reference_no }})</span>
                         @endif
                     </div>
-                    <div class="font-bold text-slate-900">₹{{ number_format($pay->amount, 2) }}</div>
+                    <div class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pay->amount, 2) }}</div>
                 </div>
             @empty
                 <div class="text-slate-400">No payment transaction records found.</div>

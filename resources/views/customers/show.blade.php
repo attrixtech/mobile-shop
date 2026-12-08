@@ -28,7 +28,7 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="card p-3 bg-white">
             <span class="text-xs text-slate-500 font-medium">Total Purchases</span>
-            <div class="text-lg font-bold text-slate-800 mt-1">₹{{ number_format($customer->sales->sum('grand_total'), 2) }}</div>
+            <div class="text-lg font-bold text-slate-800 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customer->sales->sum('grand_total'), 2) }}</div>
             <span class="text-[10px] text-slate-400">{{ $customer->sales->count() }} completed invoices</span>
         </div>
         <div class="card p-3 bg-white">
@@ -63,12 +63,12 @@
                     <span class="font-medium text-slate-800">{{ $customer->email ?: '—' }}</span>
                 </div>
                 <div class="flex justify-between py-1 border-b border-slate-50">
-                    <span class="text-slate-500">GSTIN:</span>
+                    <span class="text-slate-500">{{ \App\Support\CountryProfile::taxIdLabel() }}:</span>
                     <span class="font-mono font-medium text-slate-800">{{ $customer->gstin ?: 'Unregistered' }}</span>
                 </div>
                 <div class="flex justify-between py-1 border-b border-slate-50">
                     <span class="text-slate-500">Credit Limit:</span>
-                    <span class="font-medium text-slate-800">₹{{ number_format($customer->credit_limit, 2) }}</span>
+                    <span class="font-medium text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customer->credit_limit, 2) }}</span>
                 </div>
                 <div class="flex justify-between py-1">
                     <span class="text-slate-500">Address:</span>
@@ -103,7 +103,7 @@
                                     <a href="{{ route('sales.show', $sale->id) }}">{{ $sale->invoice_number }}</a>
                                 </td>
                                 <td class="py-2 px-3 text-slate-600">{{ $sale->sale_date->format('d M Y') }}</td>
-                                <td class="py-2 px-3 text-right font-medium">₹{{ number_format($sale->grand_total, 2) }}</td>
+                                <td class="py-2 px-3 text-right font-medium">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->grand_total, 2) }}</td>
                                 <td class="py-2 px-3 text-center">
                                     <span class="badge badge-success text-[10px]">{{ ucfirst($sale->payment_status) }}</span>
                                 </td>

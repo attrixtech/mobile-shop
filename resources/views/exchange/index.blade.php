@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mobile Exchange & Used Phones - thrumble.mobile-shop')
+@section('title', 'Mobile Exchange & Used Phones - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-4" x-data="{ tab: 'used_inventory', statusModal: false, selectedDevice: null }">
@@ -66,9 +66,9 @@
                                         {{ str_replace('_', ' ', $ud->grading) }}
                                     </span>
                                 </td>
-                                <td>₹{{ number_format($ud->purchase_cost, 2) }}</td>
-                                <td>₹{{ number_format($ud->repair_cost, 2) }}</td>
-                                <td class="font-bold text-emerald-600">₹{{ number_format($ud->expected_selling_price, 2) }}</td>
+                                <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($ud->purchase_cost, 2) }}</td>
+                                <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($ud->repair_cost, 2) }}</td>
+                                <td class="font-bold text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($ud->expected_selling_price, 2) }}</td>
                                 <td>
                                     <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase
                                         {{ $ud->status === 'in_stock' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700' }}">
@@ -131,7 +131,7 @@
                                     <div class="text-[10px] text-slate-600">Screen: {{ $ex->condition_screen }}</div>
                                     <div class="text-[10px] text-slate-600">Battery: {{ $ex->condition_battery }}</div>
                                 </td>
-                                <td class="font-bold text-emerald-600">₹{{ number_format($ex->approved_value, 2) }}</td>
+                                <td class="font-bold text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($ex->approved_value, 2) }}</td>
                                 <td>
                                     <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase
                                         {{ $ex->status === 'approved' ? 'bg-indigo-100 text-indigo-700' : '' }}
@@ -183,11 +183,11 @@
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Refurbish Cost (₹)</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Refurbish Cost ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                         <input type="number" step="0.01" name="repair_cost" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Sold Price (₹)</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Sold Price ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                         <input type="number" step="0.01" name="sold_price" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                     </div>
                 </div>

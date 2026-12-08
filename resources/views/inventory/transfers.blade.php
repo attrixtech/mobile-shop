@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Inter-Branch Stock Transfers - thrumble.mobile-shop')
+@section('title', 'Inter-Branch Stock Transfers - ' . config('branding.name'))
 
 @section('content')
 @php
@@ -169,7 +169,7 @@
                             <td colspan="7" class="text-center py-12 text-slate-400">
                                 <svg class="w-10 h-10 mx-auto text-slate-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
                                 <div class="font-semibold text-slate-600">No inter-branch transfers recorded yet.</div>
-                                <p class="text-xs text-slate-400 mt-1">Click the button above to dispatch stock between your Mumbai stores.</p>
+                                <p class="text-xs text-slate-400 mt-1">Click the button above to dispatch stock between your store branches.</p>
                             </td>
                         </tr>
                     @endforelse

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'New Purchase & GRN - thrumble.mobile-shop')
+@section('title', 'New Purchase & GRN - ' . config('branding.name'))
 
 @section('content')
 <div class="max-w-5xl mx-auto space-y-4" x-data="purchaseForm()">
@@ -76,13 +76,13 @@
                                 <input type="number" :name="'items['+idx+'][quantity]'" x-model.number="item.quantity" min="1" required class="w-full px-2 py-1 rounded bg-white border border-slate-300 text-xs">
                             </div>
                             <div>
-                                <label class="block text-[10px] text-slate-500 font-medium mb-0.5">Unit Cost (₹) *</label>
+                                <label class="block text-[10px] text-slate-500 font-medium mb-0.5">Unit Cost ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                                 <input type="number" step="0.01" :name="'items['+idx+'][unit_cost]'" x-model.number="item.unit_cost" min="0" required class="w-full px-2 py-1 rounded bg-white border border-slate-300 text-xs">
                             </div>
                             <div class="flex items-center justify-between">
                                 <div>
                                     <label class="block text-[10px] text-slate-500 font-medium mb-0.5">Line Total</label>
-                                    <div class="font-bold text-slate-900 text-xs mt-1">₹<span x-text="(item.quantity * item.unit_cost).toFixed(2)"></span></div>
+                                    <div class="font-bold text-slate-900 text-xs mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="(item.quantity * item.unit_cost).toFixed(2)"></span></div>
                                 </div>
                                 <button type="button" @click="removeItem(idx)" class="text-rose-600 hover:text-rose-800 text-xs font-semibold">Remove</button>
                             </div>
@@ -113,7 +113,7 @@
                 <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Payment to Supplier</h3>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-slate-600 font-medium mb-1">Paid Amount (₹)</label>
+                        <label class="block text-slate-600 font-medium mb-1">Paid Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                         <input type="number" step="0.01" name="paid_amount" placeholder="0.00" class="w-full px-2 py-1 rounded bg-slate-50 border border-slate-300 text-xs">
                     </div>
                     <div>
@@ -136,15 +136,15 @@
                 <div class="space-y-1.5">
                     <div class="flex justify-between text-slate-600">
                         <span>Items Subtotal:</span>
-                        <span>₹<span x-text="calculateSubtotal().toFixed(2)"></span></span>
+                        <span>{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="calculateSubtotal().toFixed(2)"></span></span>
                     </div>
                     <div class="flex justify-between text-slate-600">
                         <span>Est. GST (18%):</span>
-                        <span>₹<span x-text="(calculateSubtotal() * 0.18).toFixed(2)"></span></span>
+                        <span>{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="(calculateSubtotal() * 0.18).toFixed(2)"></span></span>
                     </div>
                     <div class="flex justify-between font-bold text-slate-900 text-sm pt-1 border-t border-slate-300">
                         <span>Est. Grand Total:</span>
-                        <span class="text-indigo-600 text-base">₹<span x-text="(calculateSubtotal() * 1.18).toFixed(2)"></span></span>
+                        <span class="text-indigo-600 text-base">{{ \App\Support\CountryProfile::currencySymbol() }}<span x-text="(calculateSubtotal() * 1.18).toFixed(2)"></span></span>
                     </div>
                 </div>
                 <div class="pt-3 flex justify-end gap-2">

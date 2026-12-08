@@ -38,13 +38,13 @@
                             <div class="font-bold text-slate-800">{{ $t->name }}</div>
                             <span class="text-[10px] text-slate-400">Created {{ $t->created_at->format('d M Y') }}</span>
                         </td>
-                        <td class="py-2.5 px-3 font-mono text-indigo-600">{{ $t->subdomain }}.thrumble.com</td>
+                        <td class="py-2.5 px-3 font-mono text-indigo-600">{{ $t->subdomain }}.{{ config('branding.domain') }}</td>
                         <td class="py-2.5 px-3">
                             <form method="POST" action="{{ route('superadmin.tenants.status', $t->id) }}" class="flex items-center gap-1">
                                 @csrf
                                 <select name="plan_id" class="form-input text-xs py-1 px-2 w-auto font-medium" onchange="this.form.submit()">
                                     @foreach($plans as $p)
-                                        <option value="{{ $p->id }}" {{ $t->subscription_plan_id == $p->id ? 'selected' : '' }}>{{ $p->name }} (₹{{ number_format($p->price) }})</option>
+                                        <option value="{{ $p->id }}" {{ $t->subscription_plan_id == $p->id ? 'selected' : '' }}>{{ $p->name }} ({{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->price) }})</option>
                                     @endforeach
                                 </select>
                                 <input type="hidden" name="status" value="{{ $t->status }}">

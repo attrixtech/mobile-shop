@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Purchase {$purchase->purchase_number} - thrumble.mobile-shop")
+@section(\'title\', "Purchase {$purchase->purchase_number} - " . config(\'branding.name\'))
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-4">
@@ -27,7 +27,7 @@
             <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Supplier Information</h3>
             <div class="font-bold text-slate-900">{{ $purchase->supplier?->name }}</div>
             <div class="text-slate-500">{{ $purchase->supplier?->business_name }}</div>
-            <div class="text-slate-500">GSTIN: <span class="font-mono text-slate-800">{{ $purchase->supplier?->gstin ?: 'N/A' }}</span></div>
+            <div class="text-slate-500">{{ \App\Support\CountryProfile::taxIdLabel() }}: <span class="font-mono text-slate-800">{{ $purchase->supplier?->gstin ?: 'N/A' }}</span></div>
             <div class="text-slate-500">Phone: {{ $purchase->supplier?->phone }}</div>
             <div class="text-slate-500">{{ $purchase->supplier?->address }}</div>
         </div>
@@ -35,10 +35,10 @@
         <div class="bg-white p-3 rounded border border-slate-200 shadow-sm space-y-1">
             <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Invoice & Payment Meta</h3>
             <div>Supplier Inv #: <span class="font-mono font-bold text-slate-800">{{ $purchase->supplier_invoice_no ?: '-' }}</span></div>
-            <div>Grand Total: <span class="font-bold text-slate-900">₹{{ number_format($purchase->grand_total, 2) }}</span></div>
-            <div>Paid Amount: <span class="font-bold text-emerald-600">₹{{ number_format($purchase->paid_amount, 2) }}</span></div>
+            <div>Grand Total: <span class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($purchase->grand_total, 2) }}</span></div>
+            <div>Paid Amount: <span class="font-bold text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($purchase->paid_amount, 2) }}</span></div>
             @php $due = max(0, $purchase->grand_total - $purchase->paid_amount); @endphp
-            <div>Outstanding Due: <span class="font-bold text-rose-600">₹{{ number_format($due, 2) }}</span></div>
+            <div>Outstanding Due: <span class="font-bold text-rose-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($due, 2) }}</span></div>
         </div>
     </div>
 
@@ -55,8 +55,8 @@
                     <th>Qty</th>
                     <th>Unit Cost</th>
                     <th>Tax Rate</th>
-                    <th>Tax (₹)</th>
-                    <th class="text-right">Line Total (₹)</th>
+                    <th>Tax ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                    <th class="text-right">Line Total ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -79,10 +79,10 @@
                             @endif
                         </td>
                         <td class="font-bold text-slate-800">{{ $item->quantity }}</td>
-                        <td>₹{{ number_format($item->unit_cost, 2) }}</td>
+                        <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->unit_cost, 2) }}</td>
                         <td>{{ $item->tax_rate }}%</td>
-                        <td>₹{{ number_format($item->tax_amount, 2) }}</td>
-                        <td class="text-right font-bold text-slate-900">₹{{ number_format($item->total_cost, 2) }}</td>
+                        <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->tax_amount, 2) }}</td>
+                        <td class="text-right font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->total_cost, 2) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -96,7 +96,7 @@
             <form action="{{ route('purchases.payment', $purchase->id) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-end">
                 @csrf
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-0.5">Amount (₹)</label>
+                    <label class="block font-semibold text-slate-700 mb-0.5">Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="amount" value="{{ $purchase->grand_total - $purchase->paid_amount }}" required class="w-full px-2 py-1 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>

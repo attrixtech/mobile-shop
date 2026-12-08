@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Add Product - thrumble.mobile-shop')
+@section('title', 'Add Product - ' . config('branding.name'))
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-4">
@@ -102,19 +102,19 @@
             <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-2 pb-1 border-b border-slate-100">3. Pricing, GST & Inventory Controls</h3>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Purchase Cost (₹) *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Purchase Cost ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="purchase_price" required placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Retail Selling Price (₹) *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Retail Selling Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="selling_price" required placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">MRP (₹)</label>
+                    <label class="block font-semibold text-slate-700 mb-1">MRP ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="mrp" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Wholesale Price (₹)</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Wholesale Price ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                     <input type="number" step="0.01" name="wholesale_price" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs">
                 </div>
             </div>

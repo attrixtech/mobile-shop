@@ -20,7 +20,7 @@
                 @csrf
                 <div>
                     <label class="form-label text-xs font-semibold text-slate-700">Branch Name *</label>
-                    <input type="text" name="name" class="form-input text-xs" required placeholder="e.g. Bandra West Store" value="{{ old('name') }}">
+                    <input type="text" name="name" class="form-input text-xs" required placeholder="e.g. {{ \App\Support\CountryProfile::city() }} Central Store" value="{{ old('name') }}">
                 </div>
                 <div>
                     <label class="form-label text-xs font-semibold text-slate-700">Branch Code *</label>
@@ -33,7 +33,7 @@
                     </div>
                     <div>
                         <label class="form-label text-xs font-semibold text-slate-700">City</label>
-                        <input type="text" name="city" class="form-input text-xs" placeholder="Mumbai" value="{{ old('city') }}">
+                        <input type="text" name="city" class="form-input text-xs" placeholder="{{ \App\Support\CountryProfile::city() }}" value="{{ old('city') }}">
                     </div>
                 </div>
                 <div>

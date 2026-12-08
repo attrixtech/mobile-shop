@@ -7,7 +7,7 @@
     <div class="flex items-center justify-between pb-2 border-b border-slate-200">
         <div>
             <h1 class="text-base font-bold text-slate-900 tracking-tight">{{ $supplier->name }}</h1>
-            <p class="text-xs text-slate-500">GSTIN: {{ $supplier->gstin ?: 'Unregistered' }} | Phone: {{ $supplier->phone }}</p>
+            <p class="text-xs text-slate-500">{{ \App\Support\CountryProfile::taxIdLabel() }}: {{ $supplier->gstin ?: 'Unregistered' }} | Phone: {{ $supplier->phone }}</p>
         </div>
         <div class="flex items-center gap-2">
             <a href="{{ route('purchases.create') }}" class="px-3 py-1.5 rounded bg-indigo-600 text-white font-medium text-xs">+ New GRN Purchase</a>
@@ -19,7 +19,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
         <div class="bg-white p-3 rounded border border-slate-200 shadow-sm space-y-1">
             <h3 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Outstanding Balance</h3>
-            <div class="text-lg font-bold text-rose-600 mt-1">₹{{ number_format($supplier->current_balance, 2) }}</div>
+            <div class="text-lg font-bold text-rose-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($supplier->current_balance, 2) }}</div>
             <div class="text-slate-400 text-[10px]">Current Accounts Payable</div>
         </div>
 
@@ -55,8 +55,8 @@
                         </td>
                         <td>{{ $p->invoice_date->format('d M, Y') }}</td>
                         <td class="font-mono text-slate-600">{{ $p->supplier_invoice_no ?: '-' }}</td>
-                        <td class="font-bold text-slate-900">₹{{ number_format($p->grand_total, 2) }}</td>
-                        <td class="text-emerald-600">₹{{ number_format($p->paid_amount, 2) }}</td>
+                        <td class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->grand_total, 2) }}</td>
+                        <td class="text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->paid_amount, 2) }}</td>
                         <td>
                             <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase
                                 {{ $p->payment_status === 'paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' }}">

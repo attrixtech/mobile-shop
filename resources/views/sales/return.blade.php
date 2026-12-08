@@ -37,7 +37,7 @@
                                 @endif
                             </div>
                             <div class="font-bold text-slate-900">
-                                Sold Rate: ₹{{ number_format($item->unit_price, 2) }}
+                                Sold Rate: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($item->unit_price, 2) }}
                             </div>
                         </div>
 
@@ -59,7 +59,7 @@
                                 <input type="number" name="return_items[{{ $idx }}][quantity]" value="{{ $item->quantity }}" min="1" max="{{ $item->quantity }}" required class="w-full px-2 py-1 rounded bg-white border border-slate-300 text-xs">
                             </div>
                             <div>
-                                <label class="block text-slate-500 font-medium mb-0.5">Refund Amount (₹)</label>
+                                <label class="block text-slate-500 font-medium mb-0.5">Refund Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                                 <input type="number" step="0.01" name="return_items[{{ $idx }}][refund_amount]" value="{{ $item->total_amount }}" required class="w-full px-2 py-1 rounded bg-white border border-slate-300 text-xs">
                             </div>
                             <div>

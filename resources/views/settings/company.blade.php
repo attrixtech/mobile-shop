@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Company Profile & Indian GST Settings')
+@section('title', 'Company Profile & Tax Settings - ' . config('branding.name'))
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-4">
     <div class="flex items-center justify-between">
         <div>
             <h1 class="text-xl font-bold text-slate-800">Company & Tax Settings</h1>
-            <p class="text-xs text-slate-500">Configure Indian business legal details, GSTIN, invoice numbering and address</p>
+            <p class="text-xs text-slate-500">Configure business legal details, {{ \App\Support\CountryProfile::taxIdLabel() }}, invoice numbering and address</p>
         </div>
     </div>
 
@@ -21,14 +21,14 @@
             </div>
             <div>
                 <label class="form-label text-xs font-semibold text-slate-700">Legal Registered Name</label>
-                <input type="text" name="legal_name" class="form-input text-xs" value="{{ old('legal_name', $company->legal_name ?? '') }}" placeholder="e.g. thrumble.mobile-shop Retail LLP">
+                <input type="text" name="legal_name" class="form-input text-xs" value="{{ old('legal_name', $company->legal_name ?? '') }}" placeholder="e.g. {{ config('branding.name') }} Retail LLC">
             </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
             <div>
-                <label class="form-label text-xs font-semibold text-slate-700">Indian GSTIN</label>
-                <input type="text" name="gstin" class="form-input text-xs uppercase" maxlength="15" value="{{ old('gstin', $company->gstin ?? '') }}" placeholder="27ABCDE1234F1Z5">
+                <label class="form-label text-xs font-semibold text-slate-700">{{ \App\Support\CountryProfile::taxIdLabel() }}</label>
+                <input type="text" name="gstin" class="form-input text-xs uppercase" maxlength="20" value="{{ old('gstin', $company->gstin ?? '') }}" placeholder="{{ \App\Support\CountryProfile::taxId() }}">
             </div>
             <div>
                 <label class="form-label text-xs font-semibold text-slate-700">Support Phone</label>
@@ -49,12 +49,12 @@
                     <p class="text-[10px] text-slate-400 mt-1">Appears as INV-202611-0001</p>
                 </div>
                 <div>
-                    <label class="form-label text-xs font-semibold text-slate-700">State *</label>
-                    <input type="text" name="state" class="form-input text-xs" value="{{ old('state', $company->state ?? 'Maharashtra') }}">
+                    <label class="form-label text-xs font-semibold text-slate-700">State / Region *</label>
+                    <input type="text" name="state" class="form-input text-xs" value="{{ old('state', $company->state ?? \App\Support\CountryProfile::state()) }}">
                 </div>
                 <div>
-                    <label class="form-label text-xs font-semibold text-slate-700">GST State Code *</label>
-                    <input type="text" name="state_code" class="form-input text-xs font-mono" maxlength="2" value="{{ old('state_code', $company->state_code ?? '27') }}">
+                    <label class="form-label text-xs font-semibold text-slate-700">Tax State / Region Code *</label>
+                    <input type="text" name="state_code" class="form-input text-xs font-mono" maxlength="5" value="{{ old('state_code', $company->state_code ?? '') }}">
                 </div>
             </div>
 

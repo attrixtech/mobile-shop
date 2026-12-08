@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daily Cash Closing - thrumble.mobile-shop')
+@section('title', 'Daily Cash Closing - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-4" x-data="{ openModal: false, closeModal: false }">
@@ -40,20 +40,20 @@
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
                     <div class="text-[10px] text-slate-500 font-medium">Opening Cash Float</div>
-                    <div class="text-base font-bold text-slate-900 mt-0.5">₹{{ number_format($currentRegister->opening_balance, 2) }}</div>
+                    <div class="text-base font-bold text-slate-900 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($currentRegister->opening_balance, 2) }}</div>
                 </div>
                 <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
                     <div class="text-[10px] text-slate-500 font-medium">Cash Sales (Shift)</div>
-                    <div class="text-base font-bold text-emerald-600 mt-0.5">+₹{{ number_format($currentRegister->cash_sales, 2) }}</div>
+                    <div class="text-base font-bold text-emerald-600 mt-0.5">+{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($currentRegister->cash_sales, 2) }}</div>
                 </div>
                 <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
                     <div class="text-[10px] text-slate-500 font-medium">Cash Expenses Paid</div>
-                    <div class="text-base font-bold text-rose-600 mt-0.5">-₹{{ number_format($currentRegister->cash_expenses, 2) }}</div>
+                    <div class="text-base font-bold text-rose-600 mt-0.5">-{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($currentRegister->cash_expenses, 2) }}</div>
                 </div>
                 <div class="p-2.5 rounded bg-indigo-50 border border-indigo-200">
                     <div class="text-[10px] text-indigo-700 font-medium">Expected Drawer Cash</div>
                     <div class="text-base font-bold text-indigo-700 mt-0.5">
-                        ₹{{ number_format($currentRegister->opening_balance + $currentRegister->cash_sales - $currentRegister->cash_expenses, 2) }}
+                        {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($currentRegister->opening_balance + $currentRegister->cash_sales - $currentRegister->cash_expenses, 2) }}
                     </div>
                 </div>
             </div>
@@ -94,13 +94,13 @@
                             <td>{{ $reg->opened_at->format('d M, Y H:i') }}</td>
                             <td>{{ $reg->closed_at ? $reg->closed_at->format('d M, Y H:i') : 'In Progress' }}</td>
                             <td>{{ $reg->user?->name }}</td>
-                            <td>₹{{ number_format($reg->opening_balance, 2) }}</td>
-                            <td class="font-bold text-slate-900">{{ $reg->closing_balance !== null ? '₹' . number_format($reg->closing_balance, 2) : '-' }}</td>
-                            <td>₹{{ number_format($reg->system_expected_cash, 2) }}</td>
+                            <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($reg->opening_balance, 2) }}</td>
+                            <td class="font-bold text-slate-900">{{ $reg->closing_balance !== null ? \App\Support\CountryProfile::currencySymbol() . number_format($reg->closing_balance, 2) : '-' }}</td>
+                            <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($reg->system_expected_cash, 2) }}</td>
                             <td>
                                 @if($reg->closed_at)
                                     <span class="font-bold {{ $reg->discrepancy < 0 ? 'text-rose-600' : ($reg->discrepancy > 0 ? 'text-emerald-600' : 'text-slate-500') }}">
-                                        {{ $reg->discrepancy == 0 ? 'Exact Match (₹0)' : ($reg->discrepancy > 0 ? '+₹' . number_format($reg->discrepancy, 2) : '-₹' . number_format(abs($reg->discrepancy), 2)) }}
+                                        {{ $reg->discrepancy == 0 ? 'Exact Match (' . \App\Support\CountryProfile::currencySymbol() . '0)' : ($reg->discrepancy > 0 ? '+' . \App\Support\CountryProfile::currencySymbol() . number_format($reg->discrepancy, 2) : '-' . \App\Support\CountryProfile::currencySymbol() . number_format(abs($reg->discrepancy), 2)) }}
                                     </span>
                                 @else
                                     <span class="text-slate-400">-</span>
@@ -137,7 +137,7 @@
             <form action="{{ route('accounting.cash-register.open') }}" method="POST" class="space-y-3">
                 @csrf
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Opening Cash Float Amount (₹) *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Opening Cash Float Amount ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                     <input type="number" step="0.01" name="opening_balance" value="5000.00" required class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs focus:bg-white focus:outline-none focus:border-indigo-500">
                     <p class="text-[10px] text-slate-400 mt-1">Starting physical cash inside the register drawer</p>
                 </div>
@@ -167,9 +167,9 @@
                 <form action="{{ route('accounting.cash-register.close', $currentRegister->id) }}" method="POST" class="space-y-3">
                     @csrf
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Counted Physical Cash in Drawer (₹) *</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Counted Physical Cash in Drawer ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                         <input type="number" step="0.01" name="closing_balance" required placeholder="0.00" class="w-full px-2.5 py-1.5 rounded bg-slate-50 border border-slate-300 text-xs focus:bg-white focus:outline-none focus:border-indigo-500">
-                        <p class="text-[10px] text-slate-400 mt-1">System expects ₹{{ number_format($currentRegister->opening_balance + $currentRegister->cash_sales - $currentRegister->cash_expenses, 2) }}</p>
+                        <p class="text-[10px] text-slate-400 mt-1">System expects {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($currentRegister->opening_balance + $currentRegister->cash_sales - $currentRegister->cash_expenses, 2) }}</p>
                     </div>
 
                     <div>

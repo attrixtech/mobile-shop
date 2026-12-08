@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Stock Overview - thrumble.mobile-shop')
+@section('title', 'Stock Overview - ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-3">
@@ -41,8 +41,8 @@
                         <th>Branch</th>
                         <th>Type</th>
                         <th>Available Qty</th>
-                        <th>Cost Value (₹)</th>
-                        <th>Selling Value (₹)</th>
+                        <th>Cost Value ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th>Selling Value ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="text-right">IMEI List</th>
                     </tr>
                 </thead>
@@ -67,8 +67,8 @@
                                     {{ $b->quantity }} {{ $b->product?->unit ?: 'pcs' }}
                                 </span>
                             </td>
-                            <td>₹{{ number_format(($b->product?->purchase_price ?? 0) * $b->quantity, 2) }}</td>
-                            <td class="font-bold text-slate-900">₹{{ number_format(($b->product?->selling_price ?? 0) * $b->quantity, 2) }}</td>
+                            <td>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format(($b->product?->purchase_price ?? 0) * $b->quantity, 2) }}</td>
+                            <td class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format(($b->product?->selling_price ?? 0) * $b->quantity, 2) }}</td>
                             <td class="text-right">
                                 @if($b->product?->isSerialized())
                                     <a href="{{ route('imei.index', ['search' => $b->product?->name]) }}" class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium">

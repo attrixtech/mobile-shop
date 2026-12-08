@@ -27,12 +27,16 @@
         <button onclick="window.close()" style="padding: 6px 10px; background: #e2e8f0; border: none; cursor: pointer; border-radius: 4px; margin-left: 5px;">Close</button>
     </div>
 
+    @php
+        $currencySymbol = \App\Support\CountryProfile::currencySymbol();
+    @endphp
+
     <div class="border">
         <!-- Header -->
         <div class="p-2 border" style="border-bottom: 1px solid #cbd5e1; text-align: center; background: #f8fafc;">
             <h2 style="margin: 0; font-size: 16px; text-transform: uppercase;">DEVICE REPAIR JOB CARD</h2>
-            <div style="font-size: 12px; font-weight: bold; margin-top: 3px;">{{ $job->branch?->company?->name ?? 'thrumble.mobile-shop Repair Center' }}</div>
-            <div style="font-size: 10px; color: #64748b;">{{ $job->branch?->address }} | Phone: {{ $job->branch?->phone }}</div>
+            <div style="font-size: 12px; font-weight: bold; margin-top: 3px;">{{ $job->branch?->company?->name ?? (config('branding.name') . ' Repair Center') }}</div>
+            <div style="font-size: 10px; color: #64748b;">{{ $job->branch?->address ?: \App\Support\CountryProfile::fullAddress() }} | Phone: {{ $job->branch?->phone ?: \App\Support\CountryProfile::phone() }}</div>
         </div>
 
         <table>
@@ -71,7 +75,7 @@
                     <th>Description / Spare Part</th>
                     <th>Qty</th>
                     <th>Rate</th>
-                    <th style="text-align: right;">Amount (₹)</th>
+                    <th style="text-align: right;">Amount ({{ $currencySymbol }})</th>
                 </tr>
             </thead>
             <tbody>
@@ -99,15 +103,15 @@
                 <td style="width: 40%; vertical-align: top;">
                     <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
                         <span>Final Repair Bill:</span>
-                        <strong>₹{{ number_format($job->final_cost, 2) }}</strong>
+                        <strong>{{ $currencySymbol }}{{ number_format($job->final_cost, 2) }}</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
                         <span>Advance Paid:</span>
-                        <strong style="color: #16a34a;">₹{{ number_format($job->advance_paid, 2) }}</strong>
+                        <strong style="color: #16a34a;">{{ $currencySymbol }}{{ number_format($job->advance_paid, 2) }}</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; border-top: 1px solid #cbd5e1; padding-top: 4px; font-size: 13px;">
                         <span>Balance Due:</span>
-                        <strong style="color: #dc2626;">₹{{ number_format(max(0, $job->final_cost - $job->advance_paid), 2) }}</strong>
+                        <strong style="color: #dc2626;">{{ $currencySymbol }}{{ number_format(max(0, $job->final_cost - $job->advance_paid), 2) }}</strong>
                     </div>
                 </td>
             </tr>
@@ -124,6 +128,11 @@
                 </td>
             </tr>
         </table>
+        @if(config('branding.powered_by'))
+            <div style="text-align: center; font-size: 9px; color: #64748b; padding: 4px; border-top: 1px solid #cbd5e1;">
+                {{ config('branding.powered_by') }}
+            </div>
+        @endif
     </div>
 
 </body>

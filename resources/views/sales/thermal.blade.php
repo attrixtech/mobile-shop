@@ -40,15 +40,20 @@
         <button onclick="window.close()" style="padding: 5px 10px; cursor: pointer;">Close</button>
     </div>
 
+    @php
+        $currencySymbol = \App\Support\CountryProfile::currencySymbol();
+        $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+    @endphp
+
     <!-- Store Header -->
     <div class="text-center">
-        <div class="font-bold" style="font-size: 14px;">{{ $company->name ?? 'THRUMBLE.MOBILE-SHOP' }}</div>
+        <div class="font-bold" style="font-size: 14px;">{{ strtoupper($company->name ?? config('branding.name')) }}</div>
         <div>{{ $sale->branch?->name }}</div>
-        <div>{{ $sale->branch?->address }}</div>
-        <div>{{ $sale->branch?->city }}, {{ $sale->branch?->state }}</div>
-        <div>Phone: {{ $sale->branch?->phone }}</div>
+        <div>{{ $sale->branch?->address ?: \App\Support\CountryProfile::street() }}</div>
+        <div>{{ $sale->branch?->city ?: \App\Support\CountryProfile::city() }}, {{ $sale->branch?->state ?: \App\Support\CountryProfile::state() }}</div>
+        <div>Phone: {{ $sale->branch?->phone ?: \App\Support\CountryProfile::phone() }}</div>
         @if($company->gstin)
-            <div class="font-bold">GSTIN: {{ $company->gstin }}</div>
+            <div class="font-bold">{{ $taxIdLabel }}: {{ $company->gstin }}</div>
         @endif
     </div>
 
@@ -94,8 +99,8 @@
                     <tr>
                         <td style="font-size: 9px;">HSN: {{ $item->product?->hsn_code }}</td>
                         <td class="text-center">{{ $item->quantity }}</td>
-                        <td class="text-right">₹{{ number_format($item->unit_price, 2) }}</td>
-                        <td class="text-right font-bold">₹{{ number_format($item->total_amount, 2) }}</td>
+                        <td class="text-right">{{ $currencySymbol }}{{ number_format($item->unit_price, 2) }}</td>
+                        <td class="text-right font-bold">{{ $currencySymbol }}{{ number_format($item->total_amount, 2) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -104,26 +109,26 @@
 
     <!-- Calculations Summary -->
     <div class="text-right" style="font-size: 10px;">
-        <div>Taxable Value: ₹{{ number_format($sale->subtotal - $sale->discount_amount, 2) }}</div>
+        <div>Taxable Value: {{ $currencySymbol }}{{ number_format($sale->subtotal - $sale->discount_amount, 2) }}</div>
         @if($sale->cgst > 0)
-            <div>CGST: ₹{{ number_format($sale->cgst, 2) }}</div>
+            <div>CGST: {{ $currencySymbol }}{{ number_format($sale->cgst, 2) }}</div>
         @endif
         @if($sale->sgst > 0)
-            <div>SGST: ₹{{ number_format($sale->sgst, 2) }}</div>
+            <div>SGST: {{ $currencySymbol }}{{ number_format($sale->sgst, 2) }}</div>
         @endif
         @if($sale->igst > 0)
-            <div>IGST: ₹{{ number_format($sale->igst, 2) }}</div>
+            <div>IGST: {{ $currencySymbol }}{{ number_format($sale->igst, 2) }}</div>
         @endif
         @if($sale->exchange_allowance > 0)
-            <div class="font-bold">Trade-In Allowance: -₹{{ number_format($sale->exchange_allowance, 2) }}</div>
+            <div class="font-bold">Trade-In Allowance: -{{ $currencySymbol }}{{ number_format($sale->exchange_allowance, 2) }}</div>
         @endif
         <div class="font-bold border-top py-1" style="font-size: 13px;">
-            NET TOTAL: ₹{{ number_format($sale->grand_total, 2) }}
+            NET TOTAL: {{ $currencySymbol }}{{ number_format($sale->grand_total, 2) }}
         </div>
         <div>Mode: <span class="font-bold" style="text-transform: uppercase;">{{ $sale->payment_method }}</span></div>
-        <div>Paid: ₹{{ number_format($sale->paid_amount, 2) }}</div>
+        <div>Paid: {{ $currencySymbol }}{{ number_format($sale->paid_amount, 2) }}</div>
         @if($sale->due_amount > 0)
-            <div class="font-bold">Balance Due: ₹{{ number_format($sale->due_amount, 2) }}</div>
+            <div class="font-bold">Balance Due: {{ $currencySymbol }}{{ number_format($sale->due_amount, 2) }}</div>
         @endif
     </div>
 
@@ -133,7 +138,9 @@
         <p>Manufacturer Warranty applies as per brand policy.</p>
         <p>Keep invoice & original box for warranty claims.</p>
         <p class="font-bold">THANK YOU FOR YOUR PURCHASE!</p>
-        <p style="font-size: 8px;">Powered by thrumble.mobile-shop</p>
+        @if(config('branding.powered_by'))
+            <p style="font-size: 8px;">{{ config('branding.powered_by') }}</p>
+        @endif
     </div>
 
 </body>

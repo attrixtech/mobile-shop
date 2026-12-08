@@ -35,7 +35,7 @@
         </div>
         <div class="card p-3 bg-white">
             <span class="text-xs text-slate-500 font-medium">Platform Billings</span>
-            <div class="text-lg font-bold text-purple-600 mt-1">₹{{ number_format($totalPlatformRevenue, 2) }}</div>
+            <div class="text-lg font-bold text-purple-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPlatformRevenue, 2) }}</div>
             <span class="text-[10px] text-purple-700">SaaS subscription revenue</span>
         </div>
     </div>
@@ -64,7 +64,7 @@
                             <td class="py-2 px-3 font-semibold text-slate-800">
                                 {{ $t->name }}
                             </td>
-                            <td class="py-2 px-3 font-mono text-slate-500">{{ $t->subdomain }}.thrumble.com</td>
+                            <td class="py-2 px-3 font-mono text-slate-500">{{ $t->subdomain }}.{{ config('branding.domain') }}</td>
                             <td class="py-2 px-3 font-medium text-indigo-600">{{ $t->plan->name ?? 'Free Tier' }}</td>
                             <td class="py-2 px-3 text-center">
                                 @if($t->status === 'active')
@@ -95,7 +95,7 @@
                 <div class="flex items-center justify-between p-2.5 rounded-lg border border-slate-100 bg-slate-50">
                     <div>
                         <div class="font-bold text-xs text-slate-800">{{ $plan->name }}</div>
-                        <div class="text-[11px] text-slate-500">₹{{ number_format($plan->price) }} / {{ $plan->billing_interval }}</div>
+                        <div class="text-[11px] text-slate-500">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($plan->price) }} / {{ $plan->billing_interval }}</div>
                     </div>
                     <div class="text-right">
                         <span class="text-sm font-extrabold text-indigo-600">{{ $plan->tenants_count }}</span>
